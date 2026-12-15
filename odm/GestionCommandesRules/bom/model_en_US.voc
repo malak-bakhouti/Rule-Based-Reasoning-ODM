@@ -1,0 +1,25 @@
+# Vocabulary Properties
+uuid = 90e857f1-0e6f-4c2f-871f-602b074b18b3
+
+# gestioncommandes.Commande
+gestioncommandes.Commande#concept.label = commande
+gestioncommandes.Commande.identifiant#phrase.action = set the identifiant of {this} to {identifiant}
+gestioncommandes.Commande.identifiant#phrase.navigation = {identifiant} of {this}
+gestioncommandes.Commande.identifiantAvant(gestioncommandes.Commande)#phrase.navigation = {this} vient avant {0}
+gestioncommandes.Commande.priorite#phrase.action = set the priorite of {this} to {priorite}
+gestioncommandes.Commande.priorite#phrase.navigation = {priorite} of {this}
+gestioncommandes.Commande.produit#phrase.action = set the produit of {this} to {produit}
+gestioncommandes.Commande.produit#phrase.navigation = {produit} of {this}
+gestioncommandes.Commande.quantiteDemandee#phrase.action = set the quantite demandee of {this} to {quantite demandee}
+gestioncommandes.Commande.quantiteDemandee#phrase.navigation = {quantite demandee} of {this}
+gestioncommandes.Commande.statut#phrase.action = set the statut of {this} to {statut}
+gestioncommandes.Commande.statut#phrase.navigation = {statut} of {this}
+
+# gestioncommandes.Produit
+gestioncommandes.Produit#concept.label = produit
+gestioncommandes.Produit.nom#phrase.action = set the nom of {this} to {nom}
+gestioncommandes.Produit.nom#phrase.navigation = {nom} of {this}
+gestioncommandes.Produit.prixUnitaire#phrase.action = set the prix unitaire of {this} to {prix unitaire}
+gestioncommandes.Produit.prixUnitaire#phrase.navigation = {prix unitaire} of {this}
+gestioncommandes.Produit.quantiteDisponible#phrase.action = set the quantite disponible of {this} to {quantite disponible}
+gestioncommandes.Produit.quantiteDisponible#phrase.navigation = {quantite disponible} of {this}

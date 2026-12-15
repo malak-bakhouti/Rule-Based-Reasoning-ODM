@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>SatisfaireCommande</name>
+  <uuid>0fff599a-45c9-4f4e-8415-86846be1f6fe</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'p' to a produit;
+    set 'c' to a commande where
+        the produit of this commande is p;
+
+if
+    the statut of c is "PENDING"
+    and the quantite demandee of c is at most the quantite disponible of p
+    and there is no commande where
+        the statut of this commande is "PENDING"
+        and the produit of this commande is p
+        and the quantite demandee of this commande is at most the quantite disponible of p
+        and the priorite of this commande is more than the priorite of c,
+    and there is no commande where
+        the statut of this commande is "PENDING"
+        and the produit of this commande is p
+        and the quantite demandee of this commande is at most the quantite disponible of p
+        and the priorite of this commande is the priorite of c
+        and the quantite demandee of this commande is less than the quantite demandee of c,
+then
+    set the quantite disponible of p to
+        the quantite disponible of p - the quantite demandee of c;
+    set the statut of c to "FULFILLED";
+    print the identifiant of c;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

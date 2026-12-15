@@ -1,0 +1,7 @@
+pourquoi les deux règles sont correctes séparément, mais provoquent un problème ensemble ?
+
+chaque règle modifie directement la température du fait Room, ce qui rend vraie la condition de l’autre règle :
+- StartHeating passe la température de 19 à 21 °C : temperature > targetTemperature devient vraie → StopHeating se déclenche.
+- StopHeating ramène la température à 19 °C : temperature < targetTemperature devient vraie → StartHeating se déclenche à nouveau.
+Les deux règles se déclenchent ainsi alternativement et créent une boucle infinie sans condition d’arrêt. 
+Le fait modifié est l’objet Room, plus précisément son attribut temperature.

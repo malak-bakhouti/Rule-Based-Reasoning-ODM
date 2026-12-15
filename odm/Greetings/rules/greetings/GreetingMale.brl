@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GreetingMale</name>
+  <uuid>2d43267d-3ac4-4cbd-8549-8991b31f1a9f</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[if
+    'the gender' is "M"
+    and 'the person is young' is false
+then
+    print "Hello Mr. " + 'the last name';]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

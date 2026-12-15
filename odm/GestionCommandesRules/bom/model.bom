@@ -1,0 +1,30 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/GestionCommandesRules//GestionCommandesJava"
+property uuid "8bc09089-2c39-400c-a55d-d096f178f1a6"
+package gestioncommandes;
+
+
+class Commande
+{
+    string identifiant;
+    int priorite;
+    gestioncommandes.Produit produit;
+    int quantiteDemandee;
+    string statut
+                #update;
+    Commande(string arg1, gestioncommandes.Produit arg2, int arg3, int arg4);
+    Commande();
+    boolean identifiantAvant(gestioncommandes.Commande arg);
+}
+
+class Produit
+{
+    string nom;
+    double prixUnitaire;
+    int quantiteDisponible
+                #update;
+    Produit(string arg1, double arg2, int arg3);
+    Produit();
+}
+

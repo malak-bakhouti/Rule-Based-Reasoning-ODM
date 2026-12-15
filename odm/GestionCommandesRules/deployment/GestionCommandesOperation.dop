@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="GestionCommandesOperation" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="GestionCommandesRules">
+  <name>GestionCommandesOperation</name>
+  <uuid>d3b72980-6eb2-45ba-a7f7-f6c88d6a3e7f</uuid>
+  <ruleflow href="../rules/main.rfl#2c31a920-4d12-49e6-ab41-6d4c16356cf8"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="GestionCommandesOperation_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../GestionCommandesRules#8b135c3e-257b-4607-b1fd-808070f0e833"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

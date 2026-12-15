@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>main</name>
+  <uuid>95013a5d-839f-4944-94b0-0658f121aab0</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_8"/>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="greetings" Ordering="Default">
+        <RuleList>
+          <Package Name="greetings"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="classification" Ordering="Default">
+        <RuleList>
+          <Package Name="classification"/>
+        </RuleList>
+      </RuleTask>
+      <StopTask Identifier="task_7"/>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node_6" Task="greetings"/>
+      <TaskNode Identifier="node15" Task="task_7"/>
+      <TaskNode Identifier="node16" Task="task_8"/>
+      <TaskNode Identifier="node_10" Task="classification"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link18" Source="node_6" Target="node15"/>
+      <Transition Identifier="link20" Source="node16" Target="node_10"/>
+      <Transition Identifier="link21" Source="node_10" Target="node_6"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node16#y">111.0</Data>
+      <Data Name="node15#y">375.0</Data>
+      <Data Name="node16#x">239.0</Data>
+      <Data Name="node15#x">245.0</Data>
+      <Data Name="node_10#x">242.0</Data>
+      <Data Name="node_10#y">191.0</Data>
+      <Data Name="node_10#label">classification</Data>
+      <Data Name="node_6#x">238.0</Data>
+      <Data Name="node_6#y">282.0</Data>
+      <Data Name="node_6#label">greetings</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

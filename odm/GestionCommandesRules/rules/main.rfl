@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>main</name>
+  <uuid>2c31a920-4d12-49e6-ab41-6d4c16356cf8</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0"/>
+      <ActionTask Identifier="task_1">
+        <Actions Language="irl"><![CDATA[gestioncommandes.Produit laptop =
+    new gestioncommandes.Produit("Laptop", 1200, 8);
+
+gestioncommandes.Produit monitor =
+    new gestioncommandes.Produit("Monitor 27", 320, 10);
+
+gestioncommandes.Produit headset =
+    new gestioncommandes.Produit("Headset", 85, 6);
+
+insert laptop;
+insert monitor;
+insert headset;
+
+insert new gestioncommandes.Commande("O-304", headset, 1, 2);
+insert new gestioncommandes.Commande("O-102", laptop, 6, 4);
+insert new gestioncommandes.Commande("O-203", monitor, 6, 4);
+insert new gestioncommandes.Commande("O-301", headset, 8, 5);
+insert new gestioncommandes.Commande("O-104", laptop, 3, 3);
+insert new gestioncommandes.Commande("O-201", monitor, 7, 5);
+insert new gestioncommandes.Commande("O-302", headset, 3, 4);
+insert new gestioncommandes.Commande("O-103", laptop, 2, 4);
+insert new gestioncommandes.Commande("O-204", monitor, 2, 3);
+insert new gestioncommandes.Commande("O-303", headset, 2, 4);
+insert new gestioncommandes.Commande("O-202", monitor, 4, 5);
+insert new gestioncommandes.Commande("O-101", laptop, 4, 5);
+]]></Actions>
+      </ActionTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="task_2" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="407db7a7-fab8-41cb-bbc1-2ca98b9994e8"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="task_4" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="0fff599a-45c9-4f4e-8415-86846be1f6fe"/>
+          <Rule Uuid="6c615166-c7e3-47d8-8110-734ca211255c"/>
+        </RuleList>
+      </RuleTask>
+      <ActionTask Identifier="task_5">
+        <Actions Language="irl"><![CDATA[java.util.Enumeration objetsFinaux = context.enumerateObjects();
+
+while (objetsFinaux.hasMoreElements()) {
+    Object elementFinal = objetsFinaux.nextElement();
+
+    if (elementFinal instanceof gestioncommandes.Produit) {
+        gestioncommandes.Produit produitFinal =
+            (gestioncommandes.Produit) elementFinal;
+
+        System.out.println(
+            "STOCK | " + produitFinal.nom
+            + " : " + produitFinal.quantiteDisponible
+        );
+    }
+
+    if (elementFinal instanceof gestioncommandes.Commande) {
+        gestioncommandes.Commande commandeFinale =
+            (gestioncommandes.Commande) elementFinal;
+
+        System.out.println(
+            "COMMANDE | " + commandeFinale.identifiant
+            + " : " + commandeFinale.statut
+        );
+    }
+}]]></Actions>
+      </ActionTask>
+      <StopTask Identifier="task_3"/>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node2" Task="task_0"/>
+      <TaskNode Identifier="node3" Task="task_1"/>
+      <TaskNode Identifier="node4" Task="task_2"/>
+      <TaskNode Identifier="node5" Task="task_3"/>
+      <TaskNode Identifier="node10" Task="task_4"/>
+      <TaskNode Identifier="node13" Task="task_5"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link6" Source="node2" Target="node3"/>
+      <Transition Identifier="link7" Source="node3" Target="node4"/>
+      <Transition Identifier="link11" Source="node4" Target="node10"/>
+      <Transition Identifier="link14" Source="node10" Target="node13"/>
+      <Transition Identifier="link15" Source="node13" Target="node5"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node3#y">174.0</Data>
+      <Data Name="node4#x">81.0</Data>
+      <Data Name="node2#y">90.0</Data>
+      <Data Name="node3#x">80.0</Data>
+      <Data Name="node2#x">88.0</Data>
+      <Data Name="node13#y">379.0</Data>
+      <Data Name="node13#x">86.0</Data>
+      <Data Name="node10#y">309.0</Data>
+      <Data Name="node10#x">83.0</Data>
+      <Data Name="node5#y">450.0</Data>
+      <Data Name="node4#y">235.0</Data>
+      <Data Name="node5#x">303.0</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

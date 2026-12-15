@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>CommandePrioritaire</name>
+  <uuid>407db7a7-fab8-41cb-bbc1-2ca98b9994e8</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'c' to a commande;
+
+if
+    the statut of c is "PENDING"
+    and there is no commande where
+        the statut of this commande is "PENDING"
+        and the produit of this commande is the produit of c
+        and the priorite of this commande is more than the priorite of c,
+    and there is no commande where
+        the statut of this commande is "PENDING"
+        and the produit of this commande is the produit of c
+        and the priorite of this commande is the priorite of c
+        and the quantite demandee of this commande is less than the quantite demandee of c,
+    and there is no commande where
+        the statut of this commande is "PENDING"
+        and the produit of this commande is the produit of c
+        and the priorite of this commande is the priorite of c
+        and the quantite demandee of this commande is the quantite demandee of c
+        and this commande vient avant c is true,
+
+then
+    print the identifiant of c;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

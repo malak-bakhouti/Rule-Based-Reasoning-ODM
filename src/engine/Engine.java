@@ -1,0 +1,133 @@
+package engine;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class Engine {
+
+    private List<Rule> rules = new ArrayList<>();
+    private List<Object> workingMemory = new ArrayList<>();
+    private List<Activation> fired = new ArrayList<>();
+    private List<String> firedNames = new ArrayList<>();
+    private Mode mode;
+    private boolean trace;
+
+    public Engine(Mode mode, boolean trace) {
+        this.mode = mode;
+        this.trace = trace;
+    }
+
+    public void addRule(Rule rule) {
+        rules.add(rule);
+    }
+
+    public void insert(Object fact) {
+        workingMemory.add(fact);
+    }
+
+    public <T> List<T> getFacts(Class<T> type) {
+        List<T> result = new ArrayList<>();
+        for (Object fact : workingMemory) {
+            if (type.isInstance(fact)) {
+                result.add(type.cast(fact));
+            }
+        }
+        return result;
+    }
+
+    public List<String> getFiredNames() {
+        return firedNames;
+    }
+
+    public void print(String message) {
+        if (trace) {
+            System.out.println("      " + message);
+        }
+    }
+
+    public int run(int maxCycles) {
+        if (mode == Mode.FASTPATH) {
+            return runFastpath();
+        }
+        int cycle = 0;
+        while (cycle < maxCycles) {
+            List<Activation> eligible = match();
+            fired.removeIf(old -> !contains(eligible, old));
+
+            List<Activation> agenda = new ArrayList<>();
+            for (Activation activation : eligible) {
+                if (!contains(fired, activation)) {
+                    agenda.add(activation);
+                }
+            }
+            if (agenda.isEmpty()) {
+                break;
+            }
+            sort(agenda);
+            cycle++;
+            fire(cycle, agenda.get(0), agenda.size());
+            fired.add(agenda.get(0));
+        }
+        return cycle;
+    }
+
+    private int runFastpath() {
+        List<Activation> agenda = match();
+        sort(agenda);
+        int cycle = 0;
+        for (Activation activation : agenda) {
+            cycle++;
+            fire(cycle, activation, agenda.size() - cycle + 1);
+        }
+        return cycle;
+    }
+
+    private void fire(int cycle, Activation activation, int agendaSize) {
+        String name = activation.getRule().getName();
+        if (trace) {
+            System.out.println("  [" + cycle + "] agenda=" + agendaSize + " -> " + name);
+        }
+        firedNames.add(name);
+        activation.fire();
+    }
+
+    private List<Activation> match() {
+        List<Activation> result = new ArrayList<>();
+        for (Rule rule : rules) {
+            unify(rule, new ArrayList<>(), result);
+        }
+        return result;
+    }
+
+    private void unify(Rule rule, List<Object> tuple, List<Activation> result) {
+        if (tuple.size() == rule.getTypes().size()) {
+            Match match = new Match(this, new ArrayList<>(tuple));
+            if (rule.test(match)) {
+                result.add(new Activation(rule, match));
+            }
+            return;
+        }
+        Class<?> type = rule.getTypes().get(tuple.size());
+        for (Object fact : workingMemory) {
+            if (type.isInstance(fact)) {
+                tuple.add(fact);
+                unify(rule, tuple, result);
+                tuple.remove(tuple.size() - 1);
+            }
+        }
+    }
+
+    private void sort(List<Activation> agenda) {
+        agenda.sort(Comparator.comparingInt((Activation a) -> a.getRule().getPriority()).reversed());
+    }
+
+    private boolean contains(List<Activation> list, Activation activation) {
+        for (Activation other : list) {
+            if (other.sameAs(activation)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}

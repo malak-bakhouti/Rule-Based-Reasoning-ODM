@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>DetermineYoung</name>
+  <uuid>8d452efc-892f-4c58-b16b-71e7e46352d3</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[if
+    'the age' is less than 18
+then
+    set 'the person is young' to true;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

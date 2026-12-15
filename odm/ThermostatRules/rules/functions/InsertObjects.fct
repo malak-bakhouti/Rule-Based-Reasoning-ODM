@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.rule:Function xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.rule="http://ilog.rules.studio/model/rule.ecore">
+  <name>InsertObjects</name>
+  <uuid>2566dbfc-1a91-410f-9548-add54450dd31</uuid>
+  <definition><![CDATA[System.out.println("Inserting the room");
+thermostat.Room room = new thermostat.Room("Meeting room", 20.0, 20.0);
+room.heatingOn = true;
+insert room;
+]]></definition>
+  <imports>import thermostat.Room;</imports>
+</ilog.rules.studio.model.rule:Function>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>BloquerCommande</name>
+  <uuid>6c615166-c7e3-47d8-8110-734ca211255c</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'p' to a produit;
+    set 'c' to a commande where
+        the produit of this commande is p;
+
+if
+    the statut of c is "PENDING"
+    and the quantite demandee of c is more than the quantite disponible of p
+then
+    set the statut of c to "BLOCKED";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

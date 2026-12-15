@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>StopHeating</name>
+  <uuid>2c1f4ea0-6de1-40e2-9506-805e478e84ec</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'the room' to a room;
+if
+    the temperature of 'the room' is more than 22
+    and 'the room' is heating on
+then
+    print "Stopping heating in " + the name of 'the room';
+    make it false that 'the room' is heating on;
+    set the number of cycles of 'the room' to the number of cycles of 'the room' + 1;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>
