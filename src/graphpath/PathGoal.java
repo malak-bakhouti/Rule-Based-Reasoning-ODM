@@ -40,6 +40,10 @@ public class PathGoal {
         return parentGoal;
     }
 
+    public PathGoal getRoot() {
+        return parentGoal == null ? this : parentGoal.getRoot();
+    }
+
     public String getViaNode() {
         return viaNode;
     }

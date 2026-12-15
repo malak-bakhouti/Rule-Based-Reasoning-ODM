@@ -10,6 +10,7 @@ public class Engine {
     private List<Object> workingMemory = new ArrayList<>();
     private List<Activation> fired = new ArrayList<>();
     private List<String> firedNames = new ArrayList<>();
+    private List<String> log = new ArrayList<>();
     private Mode mode;
     private boolean trace;
 
@@ -20,6 +21,10 @@ public class Engine {
 
     public void addRule(Rule rule) {
         rules.add(rule);
+    }
+
+    public void addRules(List<Rule> newRules) {
+        rules.addAll(newRules);
     }
 
     public void insert(Object fact) {
@@ -40,7 +45,12 @@ public class Engine {
         return firedNames;
     }
 
+    public List<String> getLog() {
+        return log;
+    }
+
     public void print(String message) {
+        log.add("    " + message);
         if (trace) {
             System.out.println("      " + message);
         }
@@ -85,6 +95,7 @@ public class Engine {
 
     private void fire(int cycle, Activation activation, int agendaSize) {
         String name = activation.getRule().getName();
+        log.add("[" + cycle + "] " + name);
         if (trace) {
             System.out.println("  [" + cycle + "] agenda=" + agendaSize + " -> " + name);
         }

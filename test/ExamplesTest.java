@@ -10,6 +10,8 @@ import gestioncommandes.CommandesExample;
 import gestioncommandes.Produit;
 import graphpath.GraphPathExample;
 import graphpath.PathGoal;
+import shop.Order;
+import shop.Shop;
 import thermostat.Room;
 import thermostat.ThermostatExample;
 
@@ -33,6 +35,9 @@ public class ExamplesTest {
         ordersPart1();
         ordersPart2();
         fraud();
+        shopScenario();
+        shopPriority();
+        shopLinks();
 
         path("A", "H", "SUCCESS", "A, B, D, F, H");
         path("C", "D", "FAILURE", "");
@@ -159,5 +164,52 @@ public class ExamplesTest {
         PathGoal request = new PathGoal(start, destination, "OPEN", null, null, 0);
         check(GraphPathExample.create(request, true, false).run(1000) < 1000);
         check(request.getStatus().equals(status));
+    }
+
+    private static void shopScenario() {
+        Shop shop = new Shop();
+        Order ready = shop.addOrder(0, 0, 5, 4, "FR", 14, "H");
+        Order suspect = shop.addOrder(0, 0, 6, 5, "US", 2, "H");
+        Order noRoute = shop.addOrder(2, 2, 2, 4, "ES", 10, "D");
+        Order noStock = shop.addOrder(1, 0, 4, 3, "DE", 20, "G");
+        Order young = shop.addOrder(2, 1, 2, 3, "ES", 16, "F");
+        shop.process(18, false);
+
+        check(ready.getStatus().equals("READY"));
+        check(ready.getRoute().getPath().equals("C, E, G, F, H"));
+        check(suspect.getStatus().equals("ON_HOLD"));
+        check(suspect.getTransaction().getScore() == 65);
+        check(noRoute.getStatus().equals("UNDELIVERABLE"));
+        check(noStock.getStatus().equals("OUT_OF_STOCK"));
+        check(young.getStatus().equals("READY"));
+        check(young.getGreeting().getText().equals("Hey Clara"));
+        check(shop.getProducts().get(0).getQuantiteDisponible() == 3);
+        check(shop.getProducts().get(1).getQuantiteDisponible() == 8);
+        check(shop.getProducts().get(2).getQuantiteDisponible() == 6);
+        check(shop.getWarehouse().isHeatingOn());
+        shop.process(21, false);
+        check(shop.getWarehouse().isHeatingOn());
+        shop.process(23, false);
+        check(!shop.getWarehouse().isHeatingOn());
+    }
+
+    private static void shopPriority() {
+        Shop shop = new Shop();
+        Order low = shop.addOrder(0, 2, 4, 1, "FR", 14, "H");
+        Order high = shop.addOrder(1, 2, 4, 5, "DE", 14, "G");
+        shop.process(20, false);
+        check(high.getStatus().equals("READY"));
+        check(low.getStatus().equals("OUT_OF_STOCK"));
+    }
+
+    private static void shopLinks() {
+        Shop shop = new Shop();
+        Order suspect = shop.addOrder(0, 0, 6, 5, "US", 2, "H");
+        Order pickUp = shop.addOrder(1, 2, 1, 5, "DE", 14, "C");
+        shop.process(20, false);
+        check(suspect.getRoute() == null);
+        check(suspect.getCommande() == null);
+        check(pickUp.getStatus().equals("READY"));
+        check(pickUp.getRoute().getPath().isEmpty());
     }
 }

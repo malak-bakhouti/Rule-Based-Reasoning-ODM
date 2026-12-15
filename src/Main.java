@@ -7,14 +7,20 @@ import graphpath.GraphPathExample;
 import graphpath.PathGoal;
 import thermostat.Room;
 import thermostat.ThermostatExample;
+import web.Server;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
 
-    public static void main(String[] args) {
-        String example = args.length > 0 ? args[0] : "all";
+    public static void main(String[] args) throws IOException {
+        if (args.length == 0) {
+            Server.start(8080);
+            return;
+        }
+        String example = args[0];
         boolean all = example.equals("all");
 
         if (all || example.equals("family")) {

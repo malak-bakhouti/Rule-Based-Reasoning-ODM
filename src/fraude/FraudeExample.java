@@ -31,8 +31,8 @@ public class FraudeExample {
         return transactions;
     }
 
-    private static Rule critere(String nom, int points, Predicate<Transaction> condition) {
-        return new Rule(nom, 20, List.of(Transaction.class),
+    private static Rule critere(String nom, int priorite, int points, Predicate<Transaction> condition) {
+        return new Rule(nom, priorite, List.of(Transaction.class),
                 m -> {
                     Transaction t = m.get(0, Transaction.class);
                     return !t.aCritere(nom) && condition.test(t);
@@ -44,8 +44,8 @@ public class FraudeExample {
                 });
     }
 
-    private static Rule statut(String nom, String statut, Predicate<Transaction> condition) {
-        return new Rule(nom, 10, List.of(Transaction.class),
+    private static Rule statut(String nom, int priorite, String statut, Predicate<Transaction> condition) {
+        return new Rule(nom, priorite, List.of(Transaction.class),
                 m -> {
                     Transaction t = m.get(0, Transaction.class);
                     return t.getStatut().equals("PENDING") && condition.test(t);
@@ -67,15 +67,18 @@ public class FraudeExample {
         return a.getIdentifiant().compareTo(b.getIdentifiant()) < 0;
     }
 
+    public static List<Rule> rules(int base) {
+        return List.of(
+                critere("MontantEleve", base + 20, 30, t -> t.getMontant() >= 5000),
+                critere("PaysInhabituel", base + 20, 20, t -> !t.getPays().equals(t.getClient().paysHabituel())),
+                critere("TransactionDeNuit", base + 20, 15, t -> t.getHeure() >= 22 || t.getHeure() < 6),
+                statut("Approuver", base + 10, "APPROVED", t -> t.getScore() < 50),
+                statut("Verifier", base + 10, "REVIEW", t -> t.getScore() >= 50));
+    }
+
     public static Engine create(List<Transaction> transactions, boolean trace) {
         Engine engine = new Engine(Mode.REEVALUATION, trace);
-
-        engine.addRule(critere("MontantEleve", 30, t -> t.getMontant() >= 5000));
-        engine.addRule(critere("PaysInhabituel", 20, t -> !t.getPays().equals(t.getClient().paysHabituel())));
-        engine.addRule(critere("TransactionDeNuit", 15, t -> t.getHeure() >= 22 || t.getHeure() < 6));
-
-        engine.addRule(statut("Approuver", "APPROVED", t -> t.getScore() < 50));
-        engine.addRule(statut("Verifier", "REVIEW", t -> t.getScore() >= 50));
+        engine.addRules(rules(0));
 
         engine.addRule(new Rule("PlusRisqueeParClient", 0, List.of(Transaction.class),
                 m -> {

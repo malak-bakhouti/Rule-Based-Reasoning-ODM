@@ -76,10 +76,8 @@ public class CommandesExample {
         return engine;
     }
 
-    public static Engine satisfaction(List<Object> facts, Mode mode, boolean trace) {
-        Engine engine = new Engine(mode, trace);
-
-        engine.addRule(new Rule("SatisfaireCommande", 0, List.of(Commande.class),
+    public static List<Rule> rules(int base) {
+        Rule satisfaire = new Rule("SatisfaireCommande", base, List.of(Commande.class),
                 m -> {
                     Commande c = m.get(0, Commande.class);
                     return enAttente(c) && realisable(c) && aucuneAvant(m, c, true);
@@ -90,16 +88,22 @@ public class CommandesExample {
                     p.setQuantiteDisponible(p.getQuantiteDisponible() - c.getQuantiteDemandee());
                     c.setStatut("FULFILLED");
                     m.print(c.getIdentifiant() + " FULFILLED, stock " + p.getNom() + " = " + p.getQuantiteDisponible());
-                }));
+                });
 
-        engine.addRule(new Rule("BloquerCommande", 0, List.of(Commande.class),
+        Rule bloquer = new Rule("BloquerCommande", base, List.of(Commande.class),
                 m -> enAttente(m.get(0, Commande.class)) && !realisable(m.get(0, Commande.class)),
                 m -> {
                     Commande c = m.get(0, Commande.class);
                     c.setStatut("BLOCKED");
                     m.print(c.getIdentifiant() + " BLOCKED");
-                }));
+                });
 
+        return List.of(satisfaire, bloquer);
+    }
+
+    public static Engine satisfaction(List<Object> facts, Mode mode, boolean trace) {
+        Engine engine = new Engine(mode, trace);
+        engine.addRules(rules(0));
         facts.forEach(engine::insert);
         return engine;
     }
