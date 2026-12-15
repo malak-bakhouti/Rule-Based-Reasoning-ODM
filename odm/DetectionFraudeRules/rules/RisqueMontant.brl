@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>RisqueMontant</name>
+  <uuid>8bd5804f-1ed1-4d87-8f03-999db34762a6</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 't' to a transaction;
+if
+    the montant of t is at least 5000
+    and it is not true that t is montant applique
+then
+    set the score risque of t to the score risque of t + 30;
+    make it true that t is montant applique;
+        print "RisqueMontant | " + the id of t + " | score=" + the score risque of t;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

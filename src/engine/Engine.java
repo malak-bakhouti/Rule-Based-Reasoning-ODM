@@ -11,6 +11,7 @@ public class Engine {
     private List<Activation> fired = new ArrayList<>();
     private List<String> firedNames = new ArrayList<>();
     private List<String> log = new ArrayList<>();
+    private long tests = 0;
     private Mode mode;
     private boolean trace;
 
@@ -45,6 +46,10 @@ public class Engine {
         return firedNames;
     }
 
+    public long getTests() {
+        return tests;
+    }
+
     public List<String> getLog() {
         return log;
     }
@@ -59,6 +64,9 @@ public class Engine {
     public int run(int maxCycles) {
         if (mode == Mode.FASTPATH) {
             return runFastpath();
+        }
+        if (mode == Mode.SEQUENTIAL) {
+            return runSequential();
         }
         int cycle = 0;
         while (cycle < maxCycles) {
@@ -93,11 +101,33 @@ public class Engine {
         return cycle;
     }
 
+    private int runSequential() {
+        List<Object> facts = new ArrayList<>(workingMemory);
+        int count = 0;
+        for (Object fact : facts) {
+            Match match = new Match(this, List.of(fact));
+            for (Rule rule : rules) {
+                if (rule.getTypes().size() != 1) {
+                    throw new IllegalStateException("sequential mode needs rules with one fact");
+                }
+                if (rule.getTypes().get(0).isInstance(fact)) {
+                    tests++;
+                    if (rule.test(match)) {
+                        count++;
+                        fire(count, new Activation(rule, match), 0);
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
     private void fire(int cycle, Activation activation, int agendaSize) {
         String name = activation.getRule().getName();
         log.add("[" + cycle + "] " + name);
         if (trace) {
-            System.out.println("  [" + cycle + "] agenda=" + agendaSize + " -> " + name);
+            String agenda = mode == Mode.SEQUENTIAL ? "" : " agenda=" + agendaSize;
+            System.out.println("  [" + cycle + "]" + agenda + " -> " + name);
         }
         firedNames.add(name);
         activation.fire();
@@ -114,6 +144,7 @@ public class Engine {
     private void unify(Rule rule, List<Object> tuple, List<Activation> result) {
         if (tuple.size() == rule.getTypes().size()) {
             Match match = new Match(this, new ArrayList<>(tuple));
+            tests++;
             if (rule.test(match)) {
                 result.add(new Activation(rule, match));
             }

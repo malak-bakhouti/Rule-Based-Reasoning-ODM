@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>SearchRoute</name>
+  <uuid>ab1d08d9-2e4e-49f4-9fc4-8c7e1c6de976</uuid>
+  <definition><![CDATA[when {
+    o: boutique.Order(status == "PAYMENT_OK");
+    not boutique.PathGoal(order == o);
+}
+then {
+    insert new boutique.PathGoal(
+        o,
+        "C",
+        o.destination,
+        "OPEN",
+        null,
+        0
+    );
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

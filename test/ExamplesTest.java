@@ -10,6 +10,13 @@ import gestioncommandes.CommandesExample;
 import gestioncommandes.Produit;
 import graphpath.GraphPathExample;
 import graphpath.PathGoal;
+import greetings.Greeting;
+import greetings.GreetingsExample;
+import greetings.Person;
+import logic.LogicExample;
+import logic.TruthTable;
+import rete.Network;
+import rete.ReteExample;
 import shop.Order;
 import shop.Shop;
 import thermostat.Room;
@@ -38,6 +45,9 @@ public class ExamplesTest {
         shopScenario();
         shopPriority();
         shopLinks();
+        logic();
+        sequential();
+        rete();
 
         path("A", "H", "SUCCESS", "A, B, D, F, H");
         path("C", "D", "FAILURE", "");
@@ -211,5 +221,39 @@ public class ExamplesTest {
         check(suspect.getCommande() == null);
         check(pickUp.getStatus().equals("READY"));
         check(pickUp.getRoute().getPath().isEmpty());
+    }
+
+    private static void logic() {
+        List<Boolean> valid = LogicExample.schemas().values().stream()
+                .map(f -> TruthTable.isAlwaysTrue(f, LogicExample.NAMES)).toList();
+        check(valid.equals(List.of(true, true, true, false)));
+    }
+
+    private static void sequential() {
+        Engine engine = new Engine(Mode.SEQUENTIAL, false);
+        engine.addRules(GreetingsExample.rules(0));
+        Greeting adult = new Greeting(new Person("Alice", "Martin", "F", 34), 9);
+        Greeting young = new Greeting(new Person("Clara", "Garcia", "F", 17), 20);
+        engine.insert(adult);
+        engine.insert(young);
+        check(engine.run(100) == 4);
+        check(engine.getFiredNames().equals(
+                List.of("GoodMorning", "GreetingFemale", "GoodEvening", "GreetingYoung")));
+        check(adult.getText().equals("Hello Mrs. Martin"));
+        check(young.getText().equals("Hey Clara"));
+    }
+
+    private static void rete() {
+        List<Object> facts = ReteExample.data(30);
+        Engine engine = ReteExample.simpleEngine(facts);
+        Network network = ReteExample.network();
+        facts.forEach(network::insert);
+        check(network.countAlphaNodes() == 3);
+        check(network.getAgenda().size() == engine.run(1000));
+        check(network.getTests() < engine.getTests());
+        network.retract(facts.get(0));
+        check(network.getAgenda().isEmpty());
+        network.insert(facts.get(0));
+        check(network.getAgenda().size() == 30);
     }
 }

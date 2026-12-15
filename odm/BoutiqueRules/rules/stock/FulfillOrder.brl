@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>FulfillOrder</name>
+  <uuid>6a748c08-b5e4-4fc2-8927-425125bf88b0</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'p' to a product;
+    set 'o' to an order where
+        the product of this order is p;
+if
+    the status of o is "ROUTE_FOUND"
+    and the quantity of o is at most the stock of p
+    and there is no order where
+        the status of this order is "ROUTE_FOUND"
+        and the product of this order is p
+        and the quantity of this order is at most the stock of p
+        and the priority of this order is more than the priority of o,
+    and there is no order where
+        the status of this order is "ROUTE_FOUND"
+        and the product of this order is p
+        and the quantity of this order is at most the stock of p
+        and the priority of this order is the priority of o
+        and the quantity of this order is less than the quantity of o,
+    and there is no order where
+        the status of this order is "ROUTE_FOUND"
+        and the product of this order is p
+        and the quantity of this order is at most the stock of p
+        and the priority of this order is the priority of o
+        and the quantity of this order is the quantity of o
+        and this order comes before o is true,
+then
+    set the stock of p to the stock of p - the quantity of o;
+    set the status of o to "READY";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

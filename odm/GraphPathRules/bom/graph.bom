@@ -1,0 +1,29 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/GraphPathRules//GraphPathXOM"
+property uuid "421a50c9-a230-405d-bdbd-73f93f1356b3"
+package graph;
+
+
+class Edge
+{
+    string source;
+    string target;
+    Edge(string arg1, string arg2);
+    Edge();
+}
+
+class PathGoal
+{
+    int depth;
+    string destination;
+    graph.PathGoal parentGoal;
+    string path;
+    string start;
+    string status;
+    string viaNode;
+    PathGoal(string arg1, string arg2, string arg3, graph.PathGoal arg4, string arg5, int arg6);
+    PathGoal();
+    boolean hasVisited(string arg);
+}
+

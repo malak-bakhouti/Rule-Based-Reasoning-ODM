@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>ObjectifAtteint</name>
+  <uuid>9bd8c24b-d75b-4b5e-8123-50a388c6f026</uuid>
+  <active>false</active>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'goal' to a path goal;
+if
+    the status of goal is "OPEN"
+    and the start of goal is the destination of goal
+then
+    set the status of goal to "SUCCESS";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

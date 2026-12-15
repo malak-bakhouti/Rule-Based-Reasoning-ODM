@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GreetingMale</name>
+  <uuid>ce0169ba-5415-483f-a5b2-4aeb88ac6a5c</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'o' to an order;
+if
+    the gender of o is "M"
+    and the age of o is at least 18
+then
+    set the greeting of o to "Hello Mr. " + the last name of o;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

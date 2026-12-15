@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>NightPayment</name>
+  <uuid>bd91a9a1-8587-4e77-b10f-fdaf6a307d20</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'o' to an order;
+if
+    the hour of o is at least 22
+    or the hour of o is less than 6
+then
+    set the score of o to the score of o + 15;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

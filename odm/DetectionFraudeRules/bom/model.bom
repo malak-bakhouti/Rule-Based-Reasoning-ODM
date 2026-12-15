@@ -1,0 +1,34 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/DetectionFraudeRules//DetectionFraudeJava"
+property uuid "696632cc-ebcf-47fb-b2c4-2f311e296586"
+package detectionfraude;
+
+
+class Client
+{
+    string id;
+    string nom;
+    string paysHabituel;
+    detectionfraude.Transaction transactionPlusRisquee;
+    Client(string arg1, string arg2, string arg3);
+    Client();
+}
+
+class Transaction
+{
+    detectionfraude.Client client;
+    int heure;
+    string id;
+    double montant;
+    boolean montantApplique;
+    boolean nuitApplique;
+    string pays;
+    boolean paysApplique;
+    int scoreRisque;
+    string statut;
+    Transaction(string arg1, detectionfraude.Client arg2, double arg3, string arg4, int arg5);
+    Transaction();
+    boolean identifiantAvant(detectionfraude.Transaction arg);
+}
+

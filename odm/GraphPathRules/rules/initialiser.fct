@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.rule:Function xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.rule="http://ilog.rules.studio/model/rule.ecore">
+  <name>initialiser</name>
+  <uuid>90dcbcd5-17d8-48cb-a4a5-4ac7848ba403</uuid>
+  <definition><![CDATA[insert new graph.Edge("A", "B");
+insert new graph.Edge("A", "C");
+insert new graph.Edge("B", "D");
+insert new graph.Edge("B", "E");
+insert new graph.Edge("C", "E");
+insert new graph.Edge("D", "F");
+insert new graph.Edge("E", "G");
+insert new graph.Edge("G", "F");
+insert new graph.Edge("F", "H");
+
+
+//insert new graph.Edge("E", "B");
+//insert new graph.Edge("G", "C");
+
+insert new graph.PathGoal(
+    depart,
+    arrivee,
+    "OPEN",
+    null,
+    null,
+    0
+);]]></definition>
+</ilog.rules.studio.model.rule:Function>

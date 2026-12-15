@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:RulePackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>stock</name>
+  <uuid>2c876887-56e8-4aab-b446-8fd9870eea2f</uuid>
+</ilog.rules.studio.model.base:RulePackage>

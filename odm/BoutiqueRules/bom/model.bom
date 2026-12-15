@@ -1,0 +1,77 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/BoutiqueRules//BoutiqueXOM"
+property uuid "e78e3669-b3e7-4436-9258-682ff813c23b"
+package boutique;
+
+
+class Product
+{
+    string name;
+    double price;
+    int stock
+                #update;
+    Product(string arg1, double arg2, int arg3);
+}
+
+class Order
+{
+    int age;
+    double amount;
+    string country;
+    string destination;
+    string firstName;
+    string gender;
+    string greeting
+                #update;
+    int hour;
+    string id;
+    string lastName;
+    string moment
+                #update;
+    int priority;
+    boutique.Product product;
+    int quantity;
+    string riskLevel
+                #update;
+    string route;
+    int score
+                #update;
+    string status
+                #update;
+    string usualCountry;
+    Order(string arg1, string arg2, string arg3, string arg4, int arg5, string arg6, boutique.Product arg7, int arg8, int arg9, string arg10, int arg11, string arg12);
+    boolean comesBefore(boutique.Order arg);
+}
+
+class Edge
+{
+    string source;
+    string target;
+    Edge(string arg1, string arg2);
+}
+
+class PathGoal
+{
+    int depth;
+    string destination;
+    boutique.Order order;
+    boutique.PathGoal parentGoal;
+    string solution;
+    string start;
+    string status
+                #update;
+    PathGoal(boutique.Order arg1, string arg2, string arg3, string arg4, boutique.PathGoal arg5, int arg6);
+    void completeWith(boutique.PathGoal arg);
+}
+
+class Room
+{
+    boolean heatingOn
+                #update;
+    string name;
+    double temperature
+                #update;
+    Room(string arg1, double arg2);
+}
+

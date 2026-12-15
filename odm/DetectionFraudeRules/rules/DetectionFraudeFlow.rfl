@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>DetectionFraudeFlow</name>
+  <uuid>3adac03f-f6d3-4344-b460-cc995d816704</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0">
+        <Actions Language="irl"><![CDATA[for (int i = 0; i < transactions.length; i++) {
+    for (int j = 0; j < clients.length; j++) {
+        if (transactions[i].client.id.equals(clients[j].id)) {
+            transactions[i].client = clients[j];
+            break;
+        }
+    }
+}
+
+for (int i = 0; i < clients.length; i++) {
+    insert clients[i];
+}
+
+for (int i = 0; i < transactions.length; i++) {
+    insert transactions[i];
+}]]></Actions>
+      </StartTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="CalculRisque" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="8bd5804f-1ed1-4d87-8f03-999db34762a6"/>
+          <Rule Uuid="28b27772-edb2-48eb-9c0d-42844118f1cf"/>
+          <Rule Uuid="5ac3aa61-c128-4574-833c-8ef365a16eaa"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="DecisionStatut" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="3ec35362-e4ff-4c91-b456-0246ab768116"/>
+          <Rule Uuid="06cd80bd-3cd2-470f-8d4c-c907b44885af"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="SelectionClient" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="688e210a-4b0a-472f-a6c8-8c8bb71a5df1"/>
+        </RuleList>
+      </RuleTask>
+      <StopTask Identifier="task_2">
+        <Actions Language="irl"><![CDATA[System.out.println("=== Transactions ===");
+
+for (int i = 0; i < transactions.length; i++) {
+    System.out.println(
+        transactions[i].id
+        + " | score=" + transactions[i].scoreRisque
+        + " | statut=" + transactions[i].statut
+    );
+}
+
+System.out.println("=== Selection par client ===");
+
+for (int i = 0; i < clients.length; i++) {
+    if (clients[i].transactionPlusRisquee != null) {
+        System.out.println(
+            clients[i].id
+            + " -> " + clients[i].transactionPlusRisquee.id
+            + " | score="
+            + clients[i].transactionPlusRisquee.scoreRisque
+        );
+    } else {
+        System.out.println(clients[i].id + " -> aucune selection");
+    }
+}]]></Actions>
+      </StopTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node2" Task="task_0"/>
+      <TaskNode Identifier="node3" Task="CalculRisque"/>
+      <TaskNode Identifier="node4" Task="task_2"/>
+      <TaskNode Identifier="node8" Task="DecisionStatut"/>
+      <TaskNode Identifier="node9" Task="SelectionClient"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link5" Source="node2" Target="node3"/>
+      <Transition Identifier="link10" Source="node3" Target="node8"/>
+      <Transition Identifier="link11" Source="node8" Target="node9"/>
+      <Transition Identifier="link12" Source="node9" Target="node4"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node3#y">196.0</Data>
+      <Data Name="node4#x">165.0</Data>
+      <Data Name="node2#y">114.0</Data>
+      <Data Name="node3#x">163.0</Data>
+      <Data Name="node2#x">164.0</Data>
+      <Data Name="node9#y">330.0</Data>
+      <Data Name="node8#y">270.0</Data>
+      <Data Name="node9#x">170.0</Data>
+      <Data Name="node8#x">168.0</Data>
+      <Data Name="node4#y">386.0</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

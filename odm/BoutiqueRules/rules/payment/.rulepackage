@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:RulePackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>payment</name>
+  <uuid>e351522e-6233-4d80-b920-7380304ac26b</uuid>
+</ilog.rules.studio.model.base:RulePackage>

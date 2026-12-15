@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:RulePackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>risk</name>
+  <uuid>622581e7-d8cd-4ddf-9902-521ce5144e1f</uuid>
+</ilog.rules.studio.model.base:RulePackage>

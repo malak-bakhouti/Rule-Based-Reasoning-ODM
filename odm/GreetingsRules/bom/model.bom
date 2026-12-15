@@ -1,0 +1,16 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/GreetingsRules//GreetingsJava"
+property uuid "176b4e02-74dd-4a56-9a2b-491bfee55f19"
+package greetings;
+
+
+class Person
+{
+    int age;
+    string firstName;
+    string gender;
+    string lastName;
+    Person(string arg1, string arg2, string arg3, int arg4);
+}
+

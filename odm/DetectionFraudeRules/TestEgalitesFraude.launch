@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="com.ibm.rules.studio.decisionservice.launching.DecisionOperation">
+    <stringAttribute key="com.ibm.rules.studio.decisionservice.ui.OPERATION_PATH" value="/DetectionFraudeRules/deployment/DetectionFraudeOperation"/>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_SIGN">
+        <mapEntry key="clients" value="function detectionfraude.Client[] get_clients_value()"/>
+        <mapEntry key="transactions" value="function detectionfraude.Transaction[] get_transactions_value()"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_VALUES">
+        <mapEntry key="clients" value="return new detectionfraude.Client[] {&#10;    new detectionfraude.Client(&quot;C-003&quot;, &quot;C. Garcia&quot;, &quot;ES&quot;),&#10;    new detectionfraude.Client(&quot;C-001&quot;, &quot;A. Martin&quot;, &quot;FR&quot;),&#10;    new detectionfraude.Client(&quot;C-002&quot;, &quot;B. Keller&quot;, &quot;DE&quot;)&#10;};"/>
+        <mapEntry key="transactions" value="detectionfraude.Client c1 =&#10;    new detectionfraude.Client(&quot;C-001&quot;, &quot;A. Martin&quot;, &quot;FR&quot;);&#10;detectionfraude.Client c2 =&#10;    new detectionfraude.Client(&quot;C-002&quot;, &quot;B. Keller&quot;, &quot;DE&quot;);&#10;detectionfraude.Client c3 =&#10;    new detectionfraude.Client(&quot;C-003&quot;, &quot;C. Garcia&quot;, &quot;ES&quot;);&#10;&#10;return new detectionfraude.Transaction[] {&#10;    new detectionfraude.Transaction(&quot;E-102&quot;, c1, 6000, &quot;FR&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;E-101&quot;, c1, 5000, &quot;FR&quot;, 12),&#10;&#10;    new detectionfraude.Transaction(&quot;E-202&quot;, c2, 6000, &quot;DE&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;E-201&quot;, c2, 6000, &quot;DE&quot;, 12),&#10;&#10;    new detectionfraude.Transaction(&quot;E-301&quot;, c3, 1000, &quot;ES&quot;, 12)&#10;};"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_NAMES">
+        <mapEntry key="clients" value="clients"/>
+        <mapEntry key="transactions" value="transactions"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_SIMPLE_VALUES">
+        <mapEntry key="clients" value=""/>
+        <mapEntry key="transactions" value=""/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_TYPES">
+        <mapEntry key="clients" value="2"/>
+        <mapEntry key="transactions" value="2"/>
+    </mapAttribute>
+    <booleanAttribute key="org.eclipse.debug.core.ATTR_FORCE_SYSTEM_CONSOLE_ENCODING" value="false"/>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+        <listEntry value="/DetectionFraudeRules"/>
+        <listEntry value="/DetectionFraudeRules"/>
+        <listEntry value="/DetectionFraudeRules/deployment/DetectionFraudeOperation.dop"/>
+    </listAttribute>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+        <listEntry value="4"/>
+        <listEntry value="4"/>
+        <listEntry value="1"/>
+    </listAttribute>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_USE_START_ON_FIRST_THREAD" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="DetectionFraudeRules"/>
+</launchConfiguration>

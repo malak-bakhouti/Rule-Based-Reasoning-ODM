@@ -1,0 +1,87 @@
+# Vocabulary Properties
+uuid = 8ae279ea-4206-431f-a3c2-b884195f13bc
+
+# boutique.Product
+boutique.Product#concept.label = product
+boutique.Product.name#phrase.action = set the name of {this} to {name}
+boutique.Product.name#phrase.navigation = {name} of {this}
+boutique.Product.price#phrase.action = set the price of {this} to {price}
+boutique.Product.price#phrase.navigation = {price} of {this}
+boutique.Product.stock#phrase.action = set the stock of {this} to {stock}
+boutique.Product.stock#phrase.navigation = {stock} of {this}
+
+# boutique.Order
+boutique.Order#concept.label = order
+boutique.Order.age#phrase.action = set the age of {this} to {age}
+boutique.Order.age#phrase.navigation = {age} of {this}
+boutique.Order.amount#phrase.action = set the amount of {this} to {amount}
+boutique.Order.amount#phrase.navigation = {amount} of {this}
+boutique.Order.country#phrase.action = set the country of {this} to {country}
+boutique.Order.country#phrase.navigation = {country} of {this}
+boutique.Order.destination#phrase.action = set the destination of {this} to {destination}
+boutique.Order.destination#phrase.navigation = {destination} of {this}
+boutique.Order.firstName#phrase.action = set the first name of {this} to {first name}
+boutique.Order.firstName#phrase.navigation = {first name} of {this}
+boutique.Order.gender#phrase.action = set the gender of {this} to {gender}
+boutique.Order.gender#phrase.navigation = {gender} of {this}
+boutique.Order.greeting#phrase.action = set the greeting of {this} to {greeting}
+boutique.Order.greeting#phrase.navigation = {greeting} of {this}
+boutique.Order.hour#phrase.action = set the hour of {this} to {hour}
+boutique.Order.hour#phrase.navigation = {hour} of {this}
+boutique.Order.id#phrase.action = set the id of {this} to {id}
+boutique.Order.id#phrase.navigation = {id} of {this}
+boutique.Order.lastName#phrase.action = set the last name of {this} to {last name}
+boutique.Order.lastName#phrase.navigation = {last name} of {this}
+boutique.Order.moment#phrase.action = set the moment of {this} to {moment}
+boutique.Order.moment#phrase.navigation = {moment} of {this}
+boutique.Order.priority#phrase.action = set the priority of {this} to {priority}
+boutique.Order.priority#phrase.navigation = {priority} of {this}
+boutique.Order.product#phrase.action = set the product of {this} to {product}
+boutique.Order.product#phrase.navigation = {product} of {this}
+boutique.Order.quantity#phrase.action = set the quantity of {this} to {quantity}
+boutique.Order.quantity#phrase.navigation = {quantity} of {this}
+boutique.Order.riskLevel#phrase.action = set the risk level of {this} to {risk level}
+boutique.Order.riskLevel#phrase.navigation = {risk level} of {this}
+boutique.Order.route#phrase.action = set the route of {this} to {route}
+boutique.Order.route#phrase.navigation = {route} of {this}
+boutique.Order.score#phrase.action = set the score of {this} to {score}
+boutique.Order.score#phrase.navigation = {score} of {this}
+boutique.Order.status#phrase.action = set the status of {this} to {status}
+boutique.Order.status#phrase.navigation = {status} of {this}
+boutique.Order.usualCountry#phrase.action = set the usual country of {this} to {usual country}
+boutique.Order.usualCountry#phrase.navigation = {usual country} of {this}
+boutique.Order.comesBefore(boutique.Order)#phrase.navigation = {this} comes before {0}
+
+# boutique.Edge
+boutique.Edge#concept.label = edge
+boutique.Edge.source#phrase.action = set the source of {this} to {source}
+boutique.Edge.source#phrase.navigation = {source} of {this}
+boutique.Edge.target#phrase.action = set the target of {this} to {target}
+boutique.Edge.target#phrase.navigation = {target} of {this}
+
+# boutique.PathGoal
+boutique.PathGoal#concept.label = goal
+boutique.PathGoal.depth#phrase.action = set the depth of {this} to {depth}
+boutique.PathGoal.depth#phrase.navigation = {depth} of {this}
+boutique.PathGoal.destination#phrase.action = set the destination of {this} to {destination}
+boutique.PathGoal.destination#phrase.navigation = {destination} of {this}
+boutique.PathGoal.order#phrase.action = set the order of {this} to {order}
+boutique.PathGoal.order#phrase.navigation = {order} of {this}
+boutique.PathGoal.parentGoal#phrase.action = set the parent goal of {this} to {parent goal}
+boutique.PathGoal.parentGoal#phrase.navigation = {parent goal} of {this}
+boutique.PathGoal.solution#phrase.action = set the solution of {this} to {solution}
+boutique.PathGoal.solution#phrase.navigation = {solution} of {this}
+boutique.PathGoal.start#phrase.action = set the start of {this} to {start}
+boutique.PathGoal.start#phrase.navigation = {start} of {this}
+boutique.PathGoal.status#phrase.action = set the status of {this} to {status}
+boutique.PathGoal.status#phrase.navigation = {status} of {this}
+boutique.PathGoal.completeWith(boutique.PathGoal)#phrase.action = complete {this} with {0}
+
+# boutique.Room
+boutique.Room#concept.label = room
+boutique.Room.name#phrase.action = set the name of {this} to {name}
+boutique.Room.name#phrase.navigation = {name} of {this}
+boutique.Room.temperature#phrase.action = set the temperature of {this} to {temperature}
+boutique.Room.temperature#phrase.navigation = {temperature} of {this}
+boutique.Room.heatingOn#phrase.action = make it {heating on} that {this} is heating on
+boutique.Room.heatingOn#phrase.navigation = {this} is heating on

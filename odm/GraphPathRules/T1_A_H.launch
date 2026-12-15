@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="com.ibm.rules.studio.decisionservice.launching.DecisionOperation">
+    <stringAttribute key="com.ibm.rules.studio.decisionservice.ui.OPERATION_PATH" value="/GraphPathRules/deployment/RechercherChemin"/>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_SIGN">
+        <mapEntry key="arrivee" value="function java.lang.String get_arrivee_value()"/>
+        <mapEntry key="depart" value="function java.lang.String get_depart_value()"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_VALUES">
+        <mapEntry key="arrivee" value="return &quot;H&quot;;"/>
+        <mapEntry key="depart" value="return &quot;A&quot;;"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_NAMES">
+        <mapEntry key="arrivee" value="arrivee"/>
+        <mapEntry key="depart" value="depart"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_SIMPLE_VALUES">
+        <mapEntry key="arrivee" value="&quot;H&quot;"/>
+        <mapEntry key="depart" value="&quot;A&quot;"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_TYPES">
+        <mapEntry key="arrivee" value="1"/>
+        <mapEntry key="depart" value="1"/>
+    </mapAttribute>
+    <booleanAttribute key="org.eclipse.debug.core.ATTR_FORCE_SYSTEM_CONSOLE_ENCODING" value="false"/>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+        <listEntry value="/GraphPathRules"/>
+        <listEntry value="/GraphPathRules"/>
+        <listEntry value="/GraphPathRules/deployment/RechercherChemin.dop"/>
+    </listAttribute>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+        <listEntry value="4"/>
+        <listEntry value="4"/>
+        <listEntry value="1"/>
+    </listAttribute>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_USE_START_ON_FIRST_THREAD" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="GraphPathRules"/>
+</launchConfiguration>

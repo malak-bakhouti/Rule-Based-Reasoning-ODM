@@ -1,0 +1,27 @@
+# Vocabulary Properties
+uuid = 9144cdd9-6802-481f-90dd-5764d8820fe1
+
+# graph.Edge
+graph.Edge#concept.label = edge
+graph.Edge.source#phrase.action = set the source of {this} to {source}
+graph.Edge.source#phrase.navigation = {source} of {this}
+graph.Edge.target#phrase.action = set the target of {this} to {target}
+graph.Edge.target#phrase.navigation = {target} of {this}
+
+# graph.PathGoal
+graph.PathGoal#concept.label = path goal
+graph.PathGoal.depth#phrase.action = set the depth of {this} to {depth}
+graph.PathGoal.depth#phrase.navigation = {depth} of {this}
+graph.PathGoal.destination#phrase.action = set the destination of {this} to {destination}
+graph.PathGoal.destination#phrase.navigation = {destination} of {this}
+graph.PathGoal.hasVisited(java.lang.String)#phrase.navigation = {this} has visited {0}
+graph.PathGoal.parentGoal#phrase.action = set the parent goal of {this} to {parent goal}
+graph.PathGoal.parentGoal#phrase.navigation = {parent goal} of {this}
+graph.PathGoal.path#phrase.action = set the path of {this} to {path}
+graph.PathGoal.path#phrase.navigation = {path} of {this}
+graph.PathGoal.start#phrase.action = set the start of {this} to {start}
+graph.PathGoal.start#phrase.navigation = {start} of {this}
+graph.PathGoal.status#phrase.action = set the status of {this} to {status}
+graph.PathGoal.status#phrase.navigation = {status} of {this}
+graph.PathGoal.viaNode#phrase.action = set the via node of {this} to {via node}
+graph.PathGoal.viaNode#phrase.navigation = {via node} of {this}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>FinaliserResultat</name>
+  <uuid>19cf9755-2afc-40ab-88f3-b27491683560</uuid>
+  <definition><![CDATA[when {
+    goal: graph.PathGoal(parentGoal == null);
+}
+then {
+    if (goal.status == "OPEN") {
+        goal.status = "FAILURE";
+        goal.path = "";
+    }
+
+    if (goal.start.equals(goal.destination)) {
+        goal.path = "";
+    }
+
+    System.out.println(
+        "Requete : " + goal.start + " -> " + goal.destination
+    );
+    System.out.println("Resultat : " + goal.status);
+    System.out.println("Chemin : " + goal.path);
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

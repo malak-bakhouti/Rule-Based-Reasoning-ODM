@@ -1,0 +1,9 @@
+# Vocabulary Properties
+uuid = f6ed426e-89ec-40c3-a37b-91758463ee6c
+
+# greetings.Person
+greetings.Person#concept.label = person
+greetings.Person.age#phrase.navigation = {age} of {this}
+greetings.Person.firstName#phrase.navigation = {first name} of {this}
+greetings.Person.gender#phrase.navigation = {gender} of {this}
+greetings.Person.lastName#phrase.navigation = {last name} of {this}

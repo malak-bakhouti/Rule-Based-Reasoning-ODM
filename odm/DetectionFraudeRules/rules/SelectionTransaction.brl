@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>SelectionTransaction</name>
+  <uuid>688e210a-4b0a-472f-a6c8-8c8bb71a5df1</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 't' to a transaction;
+if
+    there is no transaction where
+        the client of this transaction is the client of t
+        and
+        (
+            the score risque of this transaction is more than the score risque of t
+            or
+            (
+                the score risque of this transaction is the score risque of t
+                and the montant of this transaction is more than the montant of t
+            )
+            or
+            (
+                the score risque of this transaction is the score risque of t
+                and the montant of this transaction is the montant of t
+                and this transaction.identifiantAvant(t) is true
+            )
+        ),
+then
+    set the transaction plus risquee of the client of t to t;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

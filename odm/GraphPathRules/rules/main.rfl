@@ -1,78 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
   <name>main</name>
-  <uuid>16860beb-acee-4279-ad5f-04ce08c1161c</uuid>
+  <uuid>cb9cd5e5-f745-4548-b48c-0acc56dc5dd8</uuid>
   <locale>en_US</locale>
   <categories>any</categories>
   <rfModel>
 <Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
   <Body>
     <TaskList>
-      <StartTask Identifier="task_0">
-        <Actions Language="irl"><![CDATA[functions.InsertObjects();]]></Actions>
-      </StartTask>
-      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="search" Ordering="Default">
-        <RuleList>
-          <Rule Uuid="f95d03c3-1327-4518-924d-fe140b7b298f"/>
-          <Rule Uuid="6de62fe3-70e1-4889-b721-e28f35045dae"/>
-          <Rule Uuid="9ca09f5a-a120-4369-9d7f-3d3548bdfbd6"/>
-        </RuleList>
-      </RuleTask>
-      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="failure" Ordering="Default">
-        <RuleList>
-          <Rule Uuid="b8266800-76af-4307-bb5c-bb0d61e700c5"/>
-        </RuleList>
-      </RuleTask>
-      <ActionTask Identifier="task_3">
-        <Actions Language="irl"><![CDATA[java.util.Enumeration objetsFinaux = context.enumerateObjects();
-
-while (objetsFinaux.hasMoreElements()) {
-    Object elementFinal = objetsFinaux.nextElement();
-
-    if (elementFinal instanceof graphpath.PathGoal) {
-        graphpath.PathGoal objectifFinal =
-            (graphpath.PathGoal) elementFinal;
-
-        if (objectifFinal.depth == 0) {
-            System.out.println(
-                objectifFinal.start + " -> " + objectifFinal.destination
-                + " : " + objectifFinal.status
-                + " [" + objectifFinal.solution + "]"
-            );
-        }
-    }
-}]]></Actions>
+      <StartTask Identifier="task_0"/>
+      <ActionTask Identifier="Initialisation">
+        <Actions Language="irl"><![CDATA[initialiser();]]></Actions>
       </ActionTask>
-      <StopTask Identifier="task_4"/>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="Recherche" Ordering="Default">
+        <RuleList>
+          <Package Name="recherche"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="Resultat" Ordering="Default">
+        <RuleList>
+          <Package Name="resultat"/>
+        </RuleList>
+      </RuleTask>
+      <StopTask Identifier="task_1"/>
     </TaskList>
     <NodeList>
-      <TaskNode Identifier="node_0" Task="task_0"/>
-      <TaskNode Identifier="node_1" Task="search"/>
-      <TaskNode Identifier="node_2" Task="failure"/>
-      <TaskNode Identifier="node_3" Task="task_3"/>
-      <TaskNode Identifier="node_4" Task="task_4"/>
+      <TaskNode Identifier="node2" Task="task_0"/>
+      <TaskNode Identifier="node3" Task="task_1"/>
+      <TaskNode Identifier="node4" Task="Initialisation"/>
+      <TaskNode Identifier="node5" Task="Recherche"/>
+      <TaskNode Identifier="node6" Task="Resultat"/>
     </NodeList>
     <TransitionList>
-      <Transition Identifier="link_1" Source="node_0" Target="node_1"/>
-      <Transition Identifier="link_2" Source="node_1" Target="node_2"/>
-      <Transition Identifier="link_3" Source="node_2" Target="node_3"/>
-      <Transition Identifier="link_4" Source="node_3" Target="node_4"/>
+      <Transition Identifier="link6" Source="node2" Target="node4"/>
+      <Transition Identifier="link7" Source="node4" Target="node5"/>
+      <Transition Identifier="link8" Source="node5" Target="node6"/>
+      <Transition Identifier="link9" Source="node6" Target="node3"/>
     </TransitionList>
   </Body>
   <Resources>
     <ResourceSet Locale="en_US">
-      <Data Name="node_0#x">120.0</Data>
-      <Data Name="node_0#y">90.0</Data>
-      <Data Name="node_1#x">120.0</Data>
-      <Data Name="node_1#y">170.0</Data>
-      <Data Name="node_1#label">search</Data>
-      <Data Name="node_2#x">120.0</Data>
-      <Data Name="node_2#y">250.0</Data>
-      <Data Name="node_2#label">failure</Data>
-      <Data Name="node_3#x">120.0</Data>
-      <Data Name="node_3#y">330.0</Data>
-      <Data Name="node_4#x">120.0</Data>
-      <Data Name="node_4#y">410.0</Data>
+      <Data Name="node3#y">359.0</Data>
+      <Data Name="node4#x">120.0</Data>
+      <Data Name="node2#y">74.0</Data>
+      <Data Name="node3#x">131.0</Data>
+      <Data Name="node2#x">123.0</Data>
+      <Data Name="node6#y">300.0</Data>
+      <Data Name="node5#y">238.0</Data>
+      <Data Name="node6#x">131.702</Data>
+      <Data Name="node4#y">132.0</Data>
+      <Data Name="node5#x">126.0</Data>
     </ResourceSet>
   </Resources>
   <Properties/>

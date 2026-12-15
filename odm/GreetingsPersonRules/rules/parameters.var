@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ilog.rules.studio.model.base:VariableSet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
-  <name>parameters</name>
-  <uuid>c3762a23-1c52-4292-92d0-0ce1ba180b8b</uuid>
-  <variables name="person" type="greetings.Person" initialValue="" verbalization="the person"/>
-  <variables name="hour" type="int" initialValue="" verbalization="the hour"/>
-</ilog.rules.studio.model.base:VariableSet>

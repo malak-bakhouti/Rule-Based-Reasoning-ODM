@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:VariableSet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>DonneesFraude</name>
+  <uuid>ee7fbc18-ac15-45f0-ac9e-f1cb9b6806fa</uuid>
+  <variables name="clients" type="detectionfraude.Client[]" initialValue="" verbalization="les clients"/>
+  <variables name="transactions" type="detectionfraude.Transaction[]" initialValue="" verbalization="les transactions"/>
+</ilog.rules.studio.model.base:VariableSet>

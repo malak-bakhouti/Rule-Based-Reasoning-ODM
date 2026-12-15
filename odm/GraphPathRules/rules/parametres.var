@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:VariableSet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>parametres</name>
+  <uuid>633cb02e-f119-48c7-9a39-dda797fdc230</uuid>
+  <variables name="depart" type="java.lang.String" initialValue="" verbalization="le depart"/>
+  <variables name="arrivee" type="java.lang.String" initialValue="" verbalization="l arrivee"/>
+</ilog.rules.studio.model.base:VariableSet>

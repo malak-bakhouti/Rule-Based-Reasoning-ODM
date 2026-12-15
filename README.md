@@ -1,8 +1,6 @@
-# Rule-Based Reasoning with IBM ODM and Java 🧠
+# Rule-Based Reasoning with IBM ODM 🧠
 
-A customer orders five laptops. Is the payment suspicious? Can we deliver? Is there enough stock? This project answers with business rules only, and explains every decision.
-
-The project connects the exercises of my Automated Reasoning course into one scenario: an online shop where the rules of each exercise trigger the next ones, inside a single **working memory**.
+A customer orders five laptops. Is the payment suspicious? Can we deliver? Is there enough stock? This project answers with **business rules written in IBM Operational Decision Manager (ODM)**, and a small Java engine shows how such rules are executed step by step.
 
 ![Decisions made by the rules](images/decisions.png)
 
@@ -16,7 +14,9 @@ The project connects the exercises of my Automated Reasoning course into one sce
 | **Period** | 2 – 7 November 2026 |
 | **Author** | Malak Bakhouti |
 
-## How the rules are connected
+## The decision service: `BoutiqueRules`
+
+The main ODM project connects the exercises of the course into one online shop.
 
 ```mermaid
 flowchart LR
@@ -31,35 +31,92 @@ flowchart LR
     T[Warehouse heating<br/><i>Thermostat</i>] -.runs in parallel.- S
 ```
 
-| Step | Course exercise | Decision |
+| Ruleflow task | Artifact | Execution mode |
 |---|---|---|
-| Welcome | Greetings | Greeting based on gender, age and time of day |
-| Payment | Fraud detection | Risk score: high amount +30, unusual country +20, night +15. Review from 50 |
-| Delivery route | Path in a graph | Path from the warehouse (node C), found with sub-goals |
-| Stock | Order management | Highest priority first, then smallest quantity, no partial delivery |
-| Warehouse | Thermostat | Heating on below 19 °C, off above 22 °C |
+| `welcome` | Action rules | Sequential |
+| `risk` | Action rules: high amount +30, unusual country +20, night +15 | Fastpath |
+| `payment` | **Decision table**: score → risk level and status | Fastpath |
+| `route` | Action rules and **technical rules (IRL)** | RetePlus |
+| `noroute` | Action rule | Fastpath |
+| `stock` | Action rules: priority, then smallest quantity | RetePlus |
+| `warehouse` | Action rules: hysteresis 19 °C / 22 °C | RetePlus |
 
-There is no method that calls the steps one after the other. Small linking rules in [`ShopRules.java`](src/shop/ShopRules.java) insert a new fact when a decision is made, for example `PaymentAccepted` inserts a path goal, and this fact activates the rules of the next exercise.
+### Demo in Rule Designer
 
-The route is checked before the stock, so that nothing is reserved for an address we cannot reach.
+| Ruleflow | Decision table |
+|---|---|
+| <img src="images/odm-ruleflow.png" alt="Ruleflow of the shop" width="360"> | <img src="images/odm-decision-table.png" alt="Payment decision table" width="520"> |
 
-## How to run
+Result of the five example orders, one line per order: greeting, risk score, route and final status.
 
-Requires JDK 21 only, no dependency. Run the commands from the root of the repository.
+![Console output in Rule Designer](images/odm-console.png)
+
+### Decision model
+
+The dependencies between decisions, in the spirit of DMN:
+
+```mermaid
+flowchart BT
+    A[/Payment: amount, country, hour/] --> R[Risk score]
+    R --> P[Payment decision]
+    G[/Road graph/] --> D[Delivery route]
+    P --> D
+    S[/Stock, priority, quantity/] --> K[Stock allocation]
+    D --> K
+    K --> F[Order status]
+```
+
+## Course notions and where to find them
+
+| Notion | ODM | Java |
+|---|---|---|
+| Action rules, BOM, vocabulary | every project in [`odm/`](odm) | |
+| Ruleflow, Decision Operation, Run Configuration | `main.rfl`, `deployment/`, `*.launch` | |
+| Variable set | `Greetings`, `GraphPathRules`, `DetectionFraudeRules` | |
+| Decision table | `BoutiqueRules/rules/payment` | |
+| Technical rules (IRL) | `GraphPathRules`, `BoutiqueRules/rules/route` | |
+| Forward chaining, working memory, agenda | execution of the rules | `src/engine` |
+| Backward chaining with a forward engine | `GraphPathRules` | `src/graphpath` |
+| RetePlus, Fastpath, Sequential | `BoutiqueRules` ruleflow | `src/engine/Mode.java` |
+| RETE network | | `src/rete` |
+| Deduction on facts (family exercise) | | `src/family` |
+| Truth tables, modus ponens, modus tollens, syllogism | | `src/logic` |
+
+## ODM projects
+
+| Project | Exercise |
+|---|---|
+| `Greetings` | Greetings 1: variables and ruleflow |
+| `GreetingsRules` + `GreetingsJava` | Greetings 2: `Person` class and BOM |
+| `ThermostatRules` + `ThermostatXOM` | Thermostat with hysteresis |
+| `ThermostatLoopRules` | Thermostat loop, limit of 10 changes and alert |
+| `GestionCommandesRules` + `GestionCommandesJava` | Orders: priority and stock |
+| `DetectionFraudeRules` + `DetectionFraudeJava` | Fraud: score, status, riskiest transaction per client |
+| `GraphPathRules` + `GraphPathXOM` | Path in a graph, with 5 run configurations |
+| `BoutiqueRules` + `BoutiqueXOM` | All the exercises connected |
+
+To run them in Rule Designer:
+
+1. *File → Import → Existing Projects into Workspace*, select the `odm/` folder and import all the projects.
+2. *Run → Run Configurations → Decision Operation*, choose a configuration and click *Run*.
+
+## The Java version
+
+The same scenario runs without ODM. It requires JDK 21 only.
 
 ```bash
 javac -encoding UTF-8 -d bin $(find src test -name "*.java")
 java -cp bin Main
 ```
 
-Then open http://localhost:8080, click **Load example**, then **Run the rules**. The five example orders show every possible outcome, and the reasoning trace lists each fired rule.
+Then open http://localhost:8080, click **Load example**, then **Run the rules**.
 
 ```bash
 java -cp bin ExamplesTest
-java -cp bin Main all
+java -cp bin Main rete
 ```
 
-The first command runs the tests. The second one prints the course exercises in the console (`family`, `thermostat`, `orders`, `fraud` and `path` can also be run alone).
+The first command runs the tests. The second one runs a single example: `family`, `thermostat`, `orders`, `fraud`, `path`, `logic`, `modes` or `rete` (`all` for everything).
 
 ## The inference cycle
 
@@ -75,10 +132,11 @@ flowchart LR
     A -->|agenda empty| S([Stop])
 ```
 
-Two execution modes are available:
+Three execution modes are available:
 
 - `REEVALUATION`: the agenda is recomputed after each rule, the behaviour RETE Plus gives in ODM.
 - `FASTPATH`: the agenda is built once at the start and never re-evaluated.
+- `SEQUENTIAL`: no agenda, every rule is tested on each fact in turn.
 
 ## Why re-evaluation matters
 
@@ -91,46 +149,33 @@ Same rules, same facts, only the mode changes:
 
 Re-evaluation causes the thermostat loop, but the orders problem cannot be solved without it.
 
-## Course exercises behind the project
+## Why RETE matters
 
-| Exercise | ODM project | Java engine |
+With the "Red Mullet" rules of the course, number of condition tests for the same activations:
+
+| Persons | Without RETE | With RETE |
 |---|---|---|
-| Greetings 1: variables and ruleflow | `Greetings` | |
-| Greetings 2: `Person` class, BOM and verbalization, time of day | `GreetingsPersonRules` + `GreetingsXOM` | |
-| Family deduction (course exercise) | | `family` |
-| Thermostat: oscillation, limit of 10 changes, alert, several rooms | `ThermostatLoopRules` + `ThermostatXOM` | `thermostat` |
-| Thermostat: hysteresis and external measures | `ThermostatRules` + `ThermostatXOM` | `thermostat` |
-| Order management: priority, then stock | `GestionCommandesRules` + `GestionCommandesJava` | `gestioncommandes` |
-| Fraud detection: score, decision, riskiest transaction per client | `FraudeRules` + `FraudeXOM` | `fraude` |
-| Path in a graph: backward chaining | `GraphPathRules` + `GraphPathXOM` | `graphpath` |
+| 10 | 440 | 46 |
+| 50 | 10,200 | 206 |
+| 100 | 40,400 | 406 |
+| 200 | 160,800 | 806 |
 
-## Opening the ODM projects
-
-In Rule Designer: *File → Import → Existing Projects into Workspace*, then select the `odm/` folder. Import all the projects together, since each rule project needs its Java model in the same workspace. Then create a Run Configuration of type *Decision Operation*.
-
-- `GreetingsPersonRules` needs two input values, for example `new greetings.Person("Sara", "Alami", "F", 22)` and an hour from 0 to 23.
-- `GraphPathRules` searches a path from A to H. To test another request, change the two letters in `rules/functions/InsertObjects.fct`.
+The simple engine tests every combination again at each cycle. The RETE network keeps partial results in memory and only tests the new fact.
 
 ## Limitations
 
-- The engine is educational: it tests every combination of facts at each cycle. It does not implement the RETE network, which avoids this repeated work.
-- Thresholds, customers and prices are fictional. The shop scenario, the links between exercises and the web page are additions to the course exercises.
-- The fraud exercise gives no transaction times, so the hours used in the exercise data were chosen to match the expected scores.
-- The connected scenario runs with the Java engine. In ODM, each exercise is a separate project.
-- `GreetingsPersonRules`, `ThermostatLoopRules`, `FraudeRules` and `GraphPathRules` were prepared outside Rule Designer and still have to be validated in it.
+- The shop orders are fixed in `BoutiqueRules/rules/functions/InsertObjects.fct`. The web page uses the Java engine, not ODM.
+- The Java engine is educational. The `rete` package handles rules with two facts and is separate from the main engine.
+- Thresholds, customers and prices are fictional. The shop scenario and the web page are additions to the course exercises.
+- The fraud exercise gives no transaction times, so the hours were chosen to match the expected scores.
 
 ## Repository structure
 
 ```text
-├── src/
-│   ├── engine/       # inference engine
-│   ├── shop/         # online shop: facts and linking rules
-│   ├── web/          # small HTTP server
-│   ├── greetings/  fraude/  graphpath/  gestioncommandes/  thermostat/  family/
-│   └── Main.java
-├── web/index.html    # web page
-├── odm/              # IBM ODM projects of the course
-├── test/ExamplesTest.java
+├── odm/        # IBM ODM projects
+├── src/        # Java engine, shop and course notions
+├── web/        # web page
+├── test/       # tests
 ├── images/
 ├── LICENSE
 └── README.md
@@ -138,7 +183,7 @@ In Rule Designer: *File → Import → Existing Projects into Workspace*, then s
 
 ## Tech stack
 
-Java 21 · IBM ODM Rule Designer · BAL / IRL · HTML / CSS / JavaScript
+IBM ODM Rule Designer · BAL / IRL · Java 21 · HTML / CSS / JavaScript
 
 ## License
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="com.ibm.rules.studio.decisionservice.launching.DecisionOperation">
+    <stringAttribute key="com.ibm.rules.studio.decisionservice.ui.OPERATION_PATH" value="/DetectionFraudeRules/deployment/DetectionFraudeOperation"/>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_SIGN">
+        <mapEntry key="clients" value="function detectionfraude.Client[] get_clients_value()"/>
+        <mapEntry key="transactions" value="function detectionfraude.Transaction[] get_transactions_value()"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_VALUES">
+        <mapEntry key="clients" value="return new detectionfraude.Client[] {&#10;    new detectionfraude.Client(&quot;C-003&quot;, &quot;C. Garcia&quot;, &quot;ES&quot;),&#10;    new detectionfraude.Client(&quot;C-001&quot;, &quot;A. Martin&quot;, &quot;FR&quot;),&#10;    new detectionfraude.Client(&quot;C-002&quot;, &quot;B. Keller&quot;, &quot;DE&quot;)&#10;};"/>
+        <mapEntry key="transactions" value="detectionfraude.Client c1 =&#10;    new detectionfraude.Client(&quot;C-001&quot;, &quot;A. Martin&quot;, &quot;FR&quot;);&#10;&#10;detectionfraude.Client c2 =&#10;    new detectionfraude.Client(&quot;C-002&quot;, &quot;B. Keller&quot;, &quot;DE&quot;);&#10;&#10;detectionfraude.Client c3 =&#10;    new detectionfraude.Client(&quot;C-003&quot;, &quot;C. Garcia&quot;, &quot;ES&quot;);&#10;&#10;return new detectionfraude.Transaction[] {&#10;    new detectionfraude.Transaction(&quot;T-302&quot;, c3, 6000, &quot;ES&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;T-102&quot;, c1, 800, &quot;US&quot;, 23),&#10;    new detectionfraude.Transaction(&quot;T-202&quot;, c2, 5200, &quot;FR&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;T-301&quot;, c3, 4800, &quot;ES&quot;, 23),&#10;    new detectionfraude.Transaction(&quot;T-103&quot;, c1, 7000, &quot;US&quot;, 23),&#10;    new detectionfraude.Transaction(&quot;T-201&quot;, c2, 1000, &quot;DE&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;T-303&quot;, c3, 3500, &quot;IT&quot;, 23),&#10;    new detectionfraude.Transaction(&quot;T-101&quot;, c1, 6500, &quot;FR&quot;, 12),&#10;    new detectionfraude.Transaction(&quot;T-203&quot;, c2, 400, &quot;FR&quot;, 23)&#10;};"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_NAMES">
+        <mapEntry key="clients" value="clients"/>
+        <mapEntry key="transactions" value="transactions"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_SIMPLE_VALUES">
+        <mapEntry key="clients" value=""/>
+        <mapEntry key="transactions" value=""/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_TYPES">
+        <mapEntry key="clients" value="2"/>
+        <mapEntry key="transactions" value="2"/>
+    </mapAttribute>
+    <booleanAttribute key="ilog.rules.studio.launching.STOP_AT_FIRST_STATEMENT" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.ATTR_FORCE_SYSTEM_CONSOLE_ENCODING" value="false"/>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+        <listEntry value="/DetectionFraudeRules"/>
+        <listEntry value="/DetectionFraudeRules"/>
+        <listEntry value="/DetectionFraudeRules/deployment/DetectionFraudeOperation.dop"/>
+    </listAttribute>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+        <listEntry value="4"/>
+        <listEntry value="4"/>
+        <listEntry value="1"/>
+    </listAttribute>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_USE_START_ON_FIRST_THREAD" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="DetectionFraudeRules"/>
+</launchConfiguration>

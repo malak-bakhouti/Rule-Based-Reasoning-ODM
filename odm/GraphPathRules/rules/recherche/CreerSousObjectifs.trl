@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>CreerSousObjectifs</name>
+  <uuid>77706d19-5510-434e-951f-285184d00e98</uuid>
+  <definition><![CDATA[when {
+    goal: graph.PathGoal(status == "OPEN");
+    edge: graph.Edge(
+        source == goal.start;
+        !goal.hasVisited(target)
+    );
+    not graph.PathGoal(
+        parentGoal == goal;
+        start == edge.target
+    );
+}
+then {
+    insert new graph.PathGoal(
+        edge.target,
+        goal.destination,
+        "OPEN",
+        goal,
+        edge.target,
+        goal.depth + 1
+    );
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

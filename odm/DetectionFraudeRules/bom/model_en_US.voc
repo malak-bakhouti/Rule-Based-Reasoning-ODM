@@ -1,0 +1,37 @@
+# Vocabulary Properties
+uuid = 7506f3d7-9d5f-4b40-9825-c2c7e98ad528
+
+# detectionfraude.Client
+detectionfraude.Client#concept.label = client
+detectionfraude.Client.id#phrase.action = set the id of {this} to {id}
+detectionfraude.Client.id#phrase.navigation = {id} of {this}
+detectionfraude.Client.nom#phrase.action = set the nom of {this} to {nom}
+detectionfraude.Client.nom#phrase.navigation = {nom} of {this}
+detectionfraude.Client.paysHabituel#phrase.action = set the pays habituel of {this} to {pays habituel}
+detectionfraude.Client.paysHabituel#phrase.navigation = {pays habituel} of {this}
+detectionfraude.Client.transactionPlusRisquee#phrase.action = set the transaction plus risquee of {this} to {transaction plus risquee}
+detectionfraude.Client.transactionPlusRisquee#phrase.navigation = {transaction plus risquee} of {this}
+
+# detectionfraude.Transaction
+detectionfraude.Transaction#concept.label = transaction
+detectionfraude.Transaction.client#phrase.action = set the client of {this} to {client}
+detectionfraude.Transaction.client#phrase.navigation = {client} of {this}
+detectionfraude.Transaction.heure#phrase.action = set the heure of {this} to {heure}
+detectionfraude.Transaction.heure#phrase.navigation = {heure} of {this}
+detectionfraude.Transaction.id#phrase.action = set the id of {this} to {id}
+detectionfraude.Transaction.id#phrase.navigation = {id} of {this}
+detectionfraude.Transaction.identifiantAvant(detectionfraude.Transaction)#phrase.navigation = {this}.identifiantAvant({0})
+detectionfraude.Transaction.montant#phrase.action = set the montant of {this} to {montant}
+detectionfraude.Transaction.montant#phrase.navigation = {montant} of {this}
+detectionfraude.Transaction.montantApplique#phrase.action = make it {montant applique} that {this} is montant applique
+detectionfraude.Transaction.montantApplique#phrase.navigation = {this} is montant applique
+detectionfraude.Transaction.nuitApplique#phrase.action = make it {nuit applique} that {this} is nuit applique
+detectionfraude.Transaction.nuitApplique#phrase.navigation = {this} is nuit applique
+detectionfraude.Transaction.pays#phrase.action = set the pays of {this} to {pays}
+detectionfraude.Transaction.pays#phrase.navigation = {pays} of {this}
+detectionfraude.Transaction.paysApplique#phrase.action = make it {pays applique} that {this} is pays applique
+detectionfraude.Transaction.paysApplique#phrase.navigation = {this} is pays applique
+detectionfraude.Transaction.scoreRisque#phrase.action = set the score risque of {this} to {score risque}
+detectionfraude.Transaction.scoreRisque#phrase.navigation = {score risque} of {this}
+detectionfraude.Transaction.statut#phrase.action = set the statut of {this} to {statut}
+detectionfraude.Transaction.statut#phrase.navigation = {statut} of {this}

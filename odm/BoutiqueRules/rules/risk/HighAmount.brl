@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>HighAmount</name>
+  <uuid>a4672227-48ee-4bc9-8ae2-95a47cd8e84f</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'o' to an order;
+if
+    the amount of o is at least 5000
+then
+    set the score of o to the score of o + 30;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

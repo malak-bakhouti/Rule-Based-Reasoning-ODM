@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:VariableSet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>personData</name>
+  <uuid>cbc218f0-d699-4f97-a6a3-b872f4b8ed96</uuid>
+  <variables name="person" type="greetings.Person" initialValue="" verbalization="the person"/>
+</ilog.rules.studio.model.base:VariableSet>

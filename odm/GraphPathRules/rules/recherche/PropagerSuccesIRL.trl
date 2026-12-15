@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>PropagerSuccesIRL</name>
+  <uuid>ede767c4-9b77-4890-801e-6f286f8a5752</uuid>
+  <definition><![CDATA[when {
+    child: graph.PathGoal(status == "SUCCESS");
+    parent: graph.PathGoal(
+        status == "OPEN";
+        this == child.parentGoal
+    );
+}
+then {
+    parent.path = parent.start + ", " + child.path;
+    parent.status = "SUCCESS";
+    update parent;
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

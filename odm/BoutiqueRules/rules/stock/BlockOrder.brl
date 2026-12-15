@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>BlockOrder</name>
+  <uuid>af1da009-4eae-40a0-8ff7-8ebb25664b86</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'p' to a product;
+    set 'o' to an order where
+        the product of this order is p;
+if
+    the status of o is "ROUTE_FOUND"
+    and the quantity of o is more than the stock of p
+then
+    set the status of o to "OUT_OF_STOCK";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

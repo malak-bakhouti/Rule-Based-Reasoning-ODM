@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>main</name>
+  <uuid>601b1b2e-beb3-4031-a70e-54b9dff7bae8</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0">
+        <Actions Language="irl"><![CDATA[functions.InsertObjects();]]></Actions>
+      </StartTask>
+      <RuleTask ExecutionMode="Sequential" ExitCriteria="None" Identifier="welcome" Ordering="Default">
+        <RuleList>
+          <Package Name="welcome"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="risk" Ordering="Default">
+        <RuleList>
+          <Package Name="risk"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="payment" Ordering="Default">
+        <RuleList>
+          <Package Name="payment"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="route" Ordering="Default">
+        <RuleList>
+          <Package Name="route"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="noroute" Ordering="Default">
+        <RuleList>
+          <Package Name="noroute"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="stock" Ordering="Default">
+        <RuleList>
+          <Package Name="stock"/>
+        </RuleList>
+      </RuleTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="warehouse" Ordering="Default">
+        <RuleList>
+          <Package Name="warehouse"/>
+        </RuleList>
+      </RuleTask>
+      <ActionTask Identifier="task_1">
+        <Actions Language="irl"><![CDATA[java.util.Enumeration objetsFinaux = context.enumerateObjects();
+
+while (objetsFinaux.hasMoreElements()) {
+    Object elementFinal = objetsFinaux.nextElement();
+
+    if (elementFinal instanceof boutique.Order) {
+        boutique.Order commandeFinale =
+            (boutique.Order) elementFinal;
+
+        System.out.println(
+            commandeFinale.id + " | " + commandeFinale.moment + ", " + commandeFinale.greeting
+            + " | " + commandeFinale.score + " " + commandeFinale.riskLevel
+            + " | " + commandeFinale.route
+            + " | " + commandeFinale.status
+        );
+    }
+
+    if (elementFinal instanceof boutique.Product) {
+        boutique.Product produitFinal =
+            (boutique.Product) elementFinal;
+
+        System.out.println("STOCK | " + produitFinal.name + " : " + produitFinal.stock);
+    }
+}]]></Actions>
+      </ActionTask>
+      <StopTask Identifier="task_2"/>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node_0" Task="task_0"/>
+      <TaskNode Identifier="node_1" Task="welcome"/>
+      <TaskNode Identifier="node_2" Task="risk"/>
+      <TaskNode Identifier="node_3" Task="payment"/>
+      <TaskNode Identifier="node_4" Task="route"/>
+      <TaskNode Identifier="node_5" Task="noroute"/>
+      <TaskNode Identifier="node_6" Task="stock"/>
+      <TaskNode Identifier="node_7" Task="warehouse"/>
+      <TaskNode Identifier="node_8" Task="task_1"/>
+      <TaskNode Identifier="node_9" Task="task_2"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link_1" Source="node_0" Target="node_1"/>
+      <Transition Identifier="link_2" Source="node_1" Target="node_2"/>
+      <Transition Identifier="link_3" Source="node_2" Target="node_3"/>
+      <Transition Identifier="link_4" Source="node_3" Target="node_4"/>
+      <Transition Identifier="link_5" Source="node_4" Target="node_5"/>
+      <Transition Identifier="link_6" Source="node_5" Target="node_6"/>
+      <Transition Identifier="link_7" Source="node_6" Target="node_7"/>
+      <Transition Identifier="link_8" Source="node_7" Target="node_8"/>
+      <Transition Identifier="link_9" Source="node_8" Target="node_9"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node_0#x">120.0</Data>
+      <Data Name="node_0#y">90.0</Data>
+      <Data Name="node_1#x">120.0</Data>
+      <Data Name="node_1#y">170.0</Data>
+      <Data Name="node_1#label">welcome</Data>
+      <Data Name="node_2#x">120.0</Data>
+      <Data Name="node_2#y">250.0</Data>
+      <Data Name="node_2#label">risk</Data>
+      <Data Name="node_3#x">120.0</Data>
+      <Data Name="node_3#y">330.0</Data>
+      <Data Name="node_3#label">payment</Data>
+      <Data Name="node_4#x">120.0</Data>
+      <Data Name="node_4#y">410.0</Data>
+      <Data Name="node_4#label">route</Data>
+      <Data Name="node_5#x">340.0</Data>
+      <Data Name="node_5#y">90.0</Data>
+      <Data Name="node_5#label">noroute</Data>
+      <Data Name="node_6#x">340.0</Data>
+      <Data Name="node_6#y">170.0</Data>
+      <Data Name="node_6#label">stock</Data>
+      <Data Name="node_7#x">340.0</Data>
+      <Data Name="node_7#y">250.0</Data>
+      <Data Name="node_7#label">warehouse</Data>
+      <Data Name="node_8#x">340.0</Data>
+      <Data Name="node_8#y">330.0</Data>
+      <Data Name="node_9#x">340.0</Data>
+      <Data Name="node_9#y">410.0</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="BoutiqueOperation" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="BoutiqueRules">
+  <name>BoutiqueOperation</name>
+  <uuid>545ed74a-d14f-47ce-b53f-93e0f06f7986</uuid>
+  <ruleflow href="../rules/main.rfl#601b1b2e-beb3-4031-a70e-54b9dff7bae8"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="BoutiqueOperation_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../BoutiqueRules#6c28adf4-b531-43e6-bc6b-51b0a570a39d"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

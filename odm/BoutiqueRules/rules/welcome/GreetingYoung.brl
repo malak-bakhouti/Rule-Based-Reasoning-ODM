@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GreetingYoung</name>
+  <uuid>1ba44754-738d-46a7-acf1-85349dabe460</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'o' to an order;
+if
+    the age of o is less than 18
+then
+    set the greeting of o to "Hey " + the first name of o;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

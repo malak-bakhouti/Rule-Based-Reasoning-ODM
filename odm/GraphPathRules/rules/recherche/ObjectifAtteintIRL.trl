@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>ObjectifAtteintIRL</name>
+  <uuid>4987b3dc-e22c-4123-9f74-6c068e189ca3</uuid>
+  <definition><![CDATA[when {
+    goal: graph.PathGoal(
+        status == "OPEN";
+        start == destination
+    );
+}
+then {
+    goal.path = goal.start;
+    goal.status = "SUCCESS";
+    update goal;
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GoodAfternoon</name>
+  <uuid>c77ec3f5-c61c-49e1-b165-c40b42634826</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'o' to an order;
+if
+    the hour of o is at least 12
+    and the hour of o is less than 18
+then
+    set the moment of o to "Good afternoon";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.irl:IRLRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.irl="http://ilog.rules.studio/model/irl.ecore">
+  <name>CreateSubGoal</name>
+  <uuid>4f225009-7b67-4cdc-b443-5b896ea07cff</uuid>
+  <definition><![CDATA[when {
+    goal: boutique.PathGoal(
+        status == "OPEN";
+        start != destination
+    );
+    edge: boutique.Edge(source == goal.start);
+    not boutique.PathGoal(
+        order == goal.order;
+        start == edge.target
+    );
+    not boutique.PathGoal(
+        order == goal.order;
+        depth == 0;
+        status == "SUCCESS"
+    );
+}
+then {
+    insert new boutique.PathGoal(
+        goal.order,
+        edge.target,
+        goal.destination,
+        "OPEN",
+        goal,
+        goal.depth + 1
+    );
+}]]></definition>
+</ilog.rules.studio.model.irl:IRLRule>

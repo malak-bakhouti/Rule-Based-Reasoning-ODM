@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.rule:Function xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.rule="http://ilog.rules.studio/model/rule.ecore">
+  <name>InsertObjects</name>
+  <uuid>8995f67f-ad1f-40c2-9216-2d06869cde65</uuid>
+  <definition><![CDATA[insert new boutique.Edge("A", "B");
+insert new boutique.Edge("A", "C");
+insert new boutique.Edge("B", "D");
+insert new boutique.Edge("B", "E");
+insert new boutique.Edge("C", "E");
+insert new boutique.Edge("D", "F");
+insert new boutique.Edge("E", "G");
+insert new boutique.Edge("G", "F");
+insert new boutique.Edge("F", "H");
+
+boutique.Product laptop = new boutique.Product("Laptop", 1200.0, 8);
+boutique.Product monitor = new boutique.Product("Monitor 27", 320.0, 10);
+boutique.Product headset = new boutique.Product("Headset", 85.0, 6);
+insert laptop;
+insert monitor;
+insert headset;
+
+insert new boutique.Room("Warehouse", 18.0);
+
+insert new boutique.Order("S-001", "Alice", "Martin", "F", 34, "FR", laptop, 5, 4, "FR", 14, "H");
+insert new boutique.Order("S-002", "Alice", "Martin", "F", 34, "FR", laptop, 6, 5, "US", 2, "H");
+insert new boutique.Order("S-003", "Clara", "Garcia", "F", 17, "ES", headset, 2, 4, "ES", 10, "D");
+insert new boutique.Order("S-004", "Bruno", "Keller", "M", 45, "DE", laptop, 4, 3, "DE", 20, "G");
+insert new boutique.Order("S-005", "Clara", "Garcia", "F", 17, "ES", monitor, 2, 3, "ES", 16, "F");
+]]></definition>
+</ilog.rules.studio.model.rule:Function>

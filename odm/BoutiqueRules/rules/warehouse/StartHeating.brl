@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>StartHeating</name>
+  <uuid>6c508dc7-f2be-4d26-aea3-3b85ef2b2419</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'the room' to a room;
+if
+    the temperature of 'the room' is less than 19
+    and it is not true that 'the room' is heating on
+then
+    make it true that 'the room' is heating on;
+    print "Heating " + the name of 'the room';]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

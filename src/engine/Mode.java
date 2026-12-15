@@ -2,5 +2,6 @@ package engine;
 
 public enum Mode {
     REEVALUATION,
-    FASTPATH
+    FASTPATH,
+    SEQUENTIAL
 }

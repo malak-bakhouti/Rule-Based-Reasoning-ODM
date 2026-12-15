@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>RisqueNuit</name>
+  <uuid>5ac3aa61-c128-4574-833c-8ef365a16eaa</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 't' to a transaction;
+if
+    (the heure of t is at least 22
+        or the heure of t is less than 6)
+    and it is not true that t is nuit applique
+then
+    set the score risque of t to the score risque of t + 15;
+    make it true that t is nuit applique;
+    print "RisqueNuit | " + the id of t + " | score=" + the score risque of t;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

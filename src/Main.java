@@ -5,6 +5,11 @@ import fraude.FraudeExample;
 import gestioncommandes.CommandesExample;
 import graphpath.GraphPathExample;
 import graphpath.PathGoal;
+import greetings.Greeting;
+import greetings.GreetingsExample;
+import greetings.Person;
+import logic.LogicExample;
+import rete.ReteExample;
 import thermostat.Room;
 import thermostat.ThermostatExample;
 import web.Server;
@@ -37,6 +42,17 @@ public class Main {
         }
         if (all || example.equals("path")) {
             path();
+        }
+        if (all || example.equals("logic")) {
+            title("Propositional logic");
+            LogicExample.show();
+        }
+        if (all || example.equals("modes")) {
+            modes();
+        }
+        if (all || example.equals("rete")) {
+            title("RETE");
+            ReteExample.show();
         }
     }
 
@@ -85,6 +101,17 @@ public class Main {
     private static void fraud() {
         title("Fraud detection");
         FraudeExample.create(FraudeExample.data(1), true).run(100);
+    }
+
+    private static void modes() {
+        for (Mode mode : List.of(Mode.FASTPATH, Mode.SEQUENTIAL)) {
+            title("Greetings in " + mode);
+            Engine engine = new Engine(mode, true);
+            engine.addRules(GreetingsExample.rules(0));
+            engine.insert(new Greeting(new Person("Alice", "Martin", "F", 34), 9));
+            engine.insert(new Greeting(new Person("Clara", "Garcia", "F", 17), 20));
+            engine.run(100);
+        }
     }
 
     private static void path() {

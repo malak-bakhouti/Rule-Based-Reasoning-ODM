@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="RechercherChemin" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="GraphPathRules">
+  <name>RechercherChemin</name>
+  <uuid>a1dad6bd-e9c7-4f05-b5a4-7f2e75cd0f91</uuid>
+  <referencedVariables variableName="depart" variableSetName="parametres">
+    <variableSet href="../rules/parametres.var#633cb02e-f119-48c7-9a39-dda797fdc230"/>
+  </referencedVariables>
+  <referencedVariables variableName="arrivee" variableSetName="parametres">
+    <variableSet href="../rules/parametres.var#633cb02e-f119-48c7-9a39-dda797fdc230"/>
+  </referencedVariables>
+  <ruleflow href="../rules/main.rfl#cb9cd5e5-f745-4548-b48c-0acc56dc5dd8"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="RechercherChemin_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../GraphPathRules#feebd52d-e576-4f2a-8c15-0fec68d2a113"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

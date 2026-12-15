@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="FraudeOperation" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="FraudeRules">
-  <name>FraudeOperation</name>
-  <uuid>08996dce-b13a-43a0-a5c9-1e20ce9fc332</uuid>
-  <ruleflow href="../rules/main.rfl#0732493b-f6b2-40f3-8ecb-602d3b4bf738"/>
-  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="FraudeOperation_extractor" validator="Default Validator"/>
-  <targetRuleProject href="../../FraudeRules#bb6131dd-a19e-4125-b5ad-8cec8f257127"/>
-</com.ibm.rules.studio.model.decisionservice:Operation>

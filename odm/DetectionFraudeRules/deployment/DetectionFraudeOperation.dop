@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="DetectionFraudeOperation" usingRuleflow="true" ruleflowName="DetectionFraudeFlow" targetRuleProjectName="DetectionFraudeRules">
+  <name>DetectionFraudeOperation</name>
+  <uuid>444683e6-1253-4799-adb0-7758385e5399</uuid>
+  <referencedVariables variableName="clients" variableSetName="DonneesFraude" direction="IN_OUT">
+    <variableSet href="../rules/DonneesFraude.var#ee7fbc18-ac15-45f0-ac9e-f1cb9b6806fa"/>
+  </referencedVariables>
+  <referencedVariables variableName="transactions" variableSetName="DonneesFraude" direction="IN_OUT">
+    <variableSet href="../rules/DonneesFraude.var#ee7fbc18-ac15-45f0-ac9e-f1cb9b6806fa"/>
+  </referencedVariables>
+  <ruleflow href="../rules/DetectionFraudeFlow.rfl#3adac03f-f6d3-4344-b460-cc995d816704"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="DetectionFraudeOperation_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../DetectionFraudeRules#b668de3c-3e6c-4cda-a37d-120e26c746f9"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>
