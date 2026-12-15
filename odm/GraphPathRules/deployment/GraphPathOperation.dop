@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="GraphPathOperation" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="GraphPathRules">
+  <name>GraphPathOperation</name>
+  <uuid>8a2aeea0-cd19-4b24-a348-d9285e215fc0</uuid>
+  <ruleflow href="../rules/main.rfl#16860beb-acee-4279-ad5f-04ce08c1161c"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="GraphPathOperation_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../GraphPathRules#587277a6-6028-40c6-bcfc-8f6743654fe1"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

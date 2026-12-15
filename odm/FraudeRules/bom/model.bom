@@ -1,0 +1,36 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/FraudeRules//FraudeXOM"
+property uuid "7bdf8ab6-285d-489d-a577-7370369eacb1"
+package fraude;
+
+
+class Client
+{
+    string identifiant;
+    string nom;
+    string paysHabituel;
+    Client(string arg1, string arg2, string arg3);
+}
+
+class Transaction
+{
+    fraude.Client client;
+    int heure;
+    boolean heureComptee
+                #update;
+    string identifiant;
+    double montant;
+    boolean montantCompte
+                #update;
+    string pays;
+    boolean paysCompte
+                #update;
+    int score
+                #update;
+    string statut
+                #update;
+    Transaction(string arg1, fraude.Client arg2, double arg3, string arg4, int arg5);
+    boolean identifiantAvant(fraude.Transaction arg);
+}
+

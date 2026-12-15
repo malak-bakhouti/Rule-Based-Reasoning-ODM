@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GoalReached</name>
+  <uuid>f95d03c3-1327-4518-924d-fe140b7b298f</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 'g' to a goal;
+if
+    the status of g is "OPEN"
+    and the start of g is the destination of g
+then
+    set the status of g to "SUCCESS";
+    print "Reached : " + the start of g;]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

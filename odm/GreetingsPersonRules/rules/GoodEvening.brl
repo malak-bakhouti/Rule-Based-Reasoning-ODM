@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>GoodEvening</name>
+  <uuid>f237945c-bb07-415f-a04c-e8463c5b85d6</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[if
+    'the hour' is at least 18
+then
+    print "Good evening";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

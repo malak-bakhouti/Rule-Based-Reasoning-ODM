@@ -1,0 +1,35 @@
+# Vocabulary Properties
+uuid = 2d93d803-890b-439e-9cf5-dc74c257d06f
+
+# fraude.Client
+fraude.Client#concept.label = client
+fraude.Client.identifiant#phrase.action = set the identifiant of {this} to {identifiant}
+fraude.Client.identifiant#phrase.navigation = {identifiant} of {this}
+fraude.Client.nom#phrase.action = set the nom of {this} to {nom}
+fraude.Client.nom#phrase.navigation = {nom} of {this}
+fraude.Client.paysHabituel#phrase.action = set the pays habituel of {this} to {pays habituel}
+fraude.Client.paysHabituel#phrase.navigation = {pays habituel} of {this}
+
+# fraude.Transaction
+fraude.Transaction#concept.label = transaction
+fraude.Transaction.client#phrase.action = set the client of {this} to {client}
+fraude.Transaction.client#phrase.navigation = {client} of {this}
+fraude.Transaction.heure#phrase.action = set the heure of {this} to {heure}
+fraude.Transaction.heure#phrase.navigation = {heure} of {this}
+fraude.Transaction.heureComptee#phrase.action = make it {points de nuit} that {this} has the points de nuit
+fraude.Transaction.heureComptee#phrase.navigation = {this} has the points de nuit
+fraude.Transaction.identifiant#phrase.action = set the identifiant of {this} to {identifiant}
+fraude.Transaction.identifiant#phrase.navigation = {identifiant} of {this}
+fraude.Transaction.montant#phrase.action = set the montant of {this} to {montant}
+fraude.Transaction.montant#phrase.navigation = {montant} of {this}
+fraude.Transaction.montantCompte#phrase.action = make it {points du montant} that {this} has the points du montant
+fraude.Transaction.montantCompte#phrase.navigation = {this} has the points du montant
+fraude.Transaction.pays#phrase.action = set the pays of {this} to {pays}
+fraude.Transaction.pays#phrase.navigation = {pays} of {this}
+fraude.Transaction.paysCompte#phrase.action = make it {points du pays} that {this} has the points du pays
+fraude.Transaction.paysCompte#phrase.navigation = {this} has the points du pays
+fraude.Transaction.score#phrase.action = set the score of {this} to {score}
+fraude.Transaction.score#phrase.navigation = {score} of {this}
+fraude.Transaction.statut#phrase.action = set the statut of {this} to {statut}
+fraude.Transaction.statut#phrase.navigation = {statut} of {this}
+fraude.Transaction.identifiantAvant(fraude.Transaction)#phrase.navigation = {this} vient avant {0}

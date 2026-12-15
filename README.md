@@ -1,6 +1,6 @@
 # Rule-Based Reasoning: IBM ODM & a Mini Inference Engine 🧠
 
-How does a rule engine *think*? This project approaches the question from both sides: business rules written in **IBM Operational Decision Manager (ODM)**, and a small **forward-chaining inference engine written from scratch in Java** that makes every reasoning cycle visible in the console.
+How does a rule engine *think*? This project approaches the question from both sides: business rules written in **IBM Operational Decision Manager (ODM)**, and a small **forward-chaining inference engine in plain Java** that makes every reasoning cycle visible in the console.
 
 ## Academic context
 
@@ -16,9 +16,22 @@ How does a rule engine *think*? This project approaches the question from both s
 
 | Part | Content | Needs ODM? |
 |---|---|---|
-| [`odm/`](odm) | Three decision services built in Rule Designer: greetings, thermostat, order management | Yes |
+| [`odm/`](odm) | Seven rule projects covering every ODM exercise of the module | Yes |
 | [`src/`](src) | Mini inference engine + five problems from the module solved with it | No, only a JDK |
 | [`test/`](test) | Checks against the results expected in the exercises | No |
+
+## Exercises covered
+
+| Exercise | ODM project | Java engine |
+|---|---|---|
+| Greetings 1: variables and ruleflow | `Greetings` | |
+| Greetings 2: `Person` class, BOM and verbalization, time of day | `GreetingsPersonRules` + `GreetingsXOM` | |
+| Family deduction (course exercise) | | `family` |
+| Thermostat: oscillation, limit of 10 changes, alert, several rooms | `ThermostatLoopRules` + `ThermostatXOM` | `thermostat` |
+| Thermostat: hysteresis and external measures | `ThermostatRules` + `ThermostatXOM` | `thermostat` |
+| Order management: priority, then stock | `GestionCommandesRules` + `GestionCommandesJava` | `gestioncommandes` |
+| Fraud detection: score, decision, riskiest transaction per client | `FraudeRules` + `FraudeXOM` | `fraude` |
+| Path in a graph: backward chaining | `GraphPathRules` + `GraphPathXOM` | `graphpath` |
 
 ## The inference cycle
 
@@ -126,24 +139,28 @@ The tests replay the orders and fraud problems with 200 different insertion orde
 
 ### Opening the ODM projects
 
-In Rule Designer: *File → Import → Existing Projects into Workspace*, then select the `odm/` folder. Each rule project needs its Java model (`ThermostatXOM`, `GestionCommandesJava`) in the same workspace.
+In Rule Designer: *File → Import → Existing Projects into Workspace*, then select the `odm/` folder. Import all the projects together, since each rule project needs its Java model in the same workspace. Then create a Run Configuration of type *Decision Operation*.
+
+- `GreetingsPersonRules` needs two input values, for example `new greetings.Person("Sara", "Alami", "F", 22)` and an hour from 0 to 23.
+- `GraphPathRules` searches a path from A to H. To test another request, change the two letters in `rules/functions/InsertObjects.fct`.
 
 ## Limitations
 
 - The mini engine is educational: it tests every combination of facts at each cycle. It does not implement the RETE network, which avoids this repeated work.
-- The fraud and graph problems are solved with the Java engine only, not in ODM.
+- `GreetingsPersonRules`, `ThermostatLoopRules`, `FraudeRules` and `GraphPathRules` were prepared outside Rule Designer and still have to be validated in it.
+- The optional minimum-cost path extension is not implemented.
 - The fraud exercise gives no transaction times. The hours in the data were chosen to match the expected scores.
-- The ODM thermostat project contains the final version of the rules (hysteresis). The original loop is reproduced in the Java engine.
 
 ## Repository structure
 
 ```text
 ├── odm/
-│   ├── Greetings/               # rule project with variables
-│   ├── ThermostatXOM/           # Java model
-│   ├── ThermostatRules/         # rules, BOM, ruleflow
-│   ├── GestionCommandesJava/    # Java model
-│   └── GestionCommandesRules/   # rules, BOM, ruleflow
+│   ├── Greetings/
+│   ├── GreetingsXOM/            GreetingsPersonRules/
+│   ├── ThermostatXOM/           ThermostatRules/    ThermostatLoopRules/
+│   ├── GestionCommandesJava/    GestionCommandesRules/
+│   ├── FraudeXOM/               FraudeRules/
+│   └── GraphPathXOM/            GraphPathRules/
 ├── src/
 │   ├── engine/                  # the inference engine
 │   ├── family/  thermostat/  gestioncommandes/  fraude/  graphpath/

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="ThermostatLoopOperation" usingRuleflow="true" ruleflowName="main" targetRuleProjectName="ThermostatLoopRules">
+  <name>ThermostatLoopOperation</name>
+  <uuid>5392e11f-bd45-479c-bb5d-07e8699678a2</uuid>
+  <ruleflow href="../rules/main.rfl#9d3c911a-7371-4d09-9a0d-7738ff297ac1"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="ThermostatLoopOperation_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../ThermostatLoopRules#a78d04b0-a981-4166-bc13-2cf4292352bf"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

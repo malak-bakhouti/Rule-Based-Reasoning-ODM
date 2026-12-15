@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>Verifier</name>
+  <uuid>77cafe93-ab69-4d72-8767-9b6dabebb98e</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[definitions
+    set 't' to a transaction;
+if
+    the statut of t is "PENDING"
+    and the score of t is at least 50
+then
+    set the statut of t to "REVIEW";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>

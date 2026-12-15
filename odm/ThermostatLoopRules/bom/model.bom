@@ -1,0 +1,20 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/ThermostatLoopRules//ThermostatXOM"
+property uuid "9f58335b-fdf8-483d-a063-17211da656d6"
+package thermostat;
+
+
+class Room
+{
+    boolean heatingOn
+                #update;
+    string name;
+    int numberOfCycles
+                #update;
+    double targetTemperature;
+    double temperature
+                #update;
+    Room(string arg1, double arg2, double arg3);
+}
+

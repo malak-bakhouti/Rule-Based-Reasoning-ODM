@@ -1,0 +1,15 @@
+# Vocabulary Properties
+uuid = c0c61ba1-6271-4aaf-856c-9b23fe84a6b4
+
+# thermostat.Room
+thermostat.Room#concept.label = room
+thermostat.Room.heatingOn#phrase.action = make it {heating on} that {this} is heating on
+thermostat.Room.heatingOn#phrase.navigation = {this} is heating on
+thermostat.Room.name#phrase.action = set the name of {this} to {name}
+thermostat.Room.name#phrase.navigation = {name} of {this}
+thermostat.Room.numberOfCycles#phrase.action = set the number of cycles of {this} to {number of cycles}
+thermostat.Room.numberOfCycles#phrase.navigation = {number of cycles} of {this}
+thermostat.Room.targetTemperature#phrase.action = set the target temperature of {this} to {target temperature}
+thermostat.Room.targetTemperature#phrase.navigation = {target temperature} of {this}
+thermostat.Room.temperature#phrase.action = set the temperature of {this} to {temperature}
+thermostat.Room.temperature#phrase.navigation = {temperature} of {this}

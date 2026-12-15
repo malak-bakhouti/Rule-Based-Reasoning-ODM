@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>main</name>
+  <uuid>9d3c911a-7371-4d09-9a0d-7738ff297ac1</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0">
+        <Actions Language="irl"><![CDATA[functions.InsertObjects();]]></Actions>
+      </StartTask>
+      <RuleTask ExecutionMode="RetePlus" ExitCriteria="None" Identifier="regulation" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="3444fa92-41ec-49b4-b5e3-7c2e11719bf9"/>
+          <Rule Uuid="d0d20bdc-86f5-4bbc-bcbe-68211d03710c"/>
+          <Rule Uuid="ea4287d5-0111-4d54-ba9c-324babd17a0f"/>
+        </RuleList>
+      </RuleTask>
+      <StopTask Identifier="task_2"/>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node_0" Task="task_0"/>
+      <TaskNode Identifier="node_1" Task="regulation"/>
+      <TaskNode Identifier="node_2" Task="task_2"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link_1" Source="node_0" Target="node_1"/>
+      <Transition Identifier="link_2" Source="node_1" Target="node_2"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node_0#x">120.0</Data>
+      <Data Name="node_0#y">90.0</Data>
+      <Data Name="node_1#x">120.0</Data>
+      <Data Name="node_1#y">170.0</Data>
+      <Data Name="node_1#label">regulation</Data>
+      <Data Name="node_2#x">120.0</Data>
+      <Data Name="node_2#y">250.0</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

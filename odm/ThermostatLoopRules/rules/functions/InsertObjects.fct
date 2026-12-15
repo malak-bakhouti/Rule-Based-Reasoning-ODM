@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.rule:Function xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.rule="http://ilog.rules.studio/model/rule.ecore">
+  <name>InsertObjects</name>
+  <uuid>341f129e-251b-47eb-b06b-6024af03f573</uuid>
+  <definition><![CDATA[System.out.println("Inserting the rooms");
+insert new thermostat.Room("Meeting room", 19.0, 20.0);
+insert new thermostat.Room("Office", 25.0, 21.0);
+insert new thermostat.Room("Library", 20.0, 20.0);
+]]></definition>
+</ilog.rules.studio.model.rule:Function>
